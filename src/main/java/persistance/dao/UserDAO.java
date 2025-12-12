@@ -1,0 +1,14 @@
+package persistance.dao;
+
+import domain.AbstractUser;
+
+import java.util.List;
+
+public interface UserDAO
+{
+    AbstractUser getByUsername(String username);
+    List<AbstractUser> getUsers();
+    void add(AbstractUser user);
+    void update(AbstractUser user);
+    void delete(String username);
+}

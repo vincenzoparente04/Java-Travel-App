@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane prefHeight="600.0" prefWidth="700.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8">
+    <children>
+        <BorderPane layoutX="7.0" layoutY="7.0" prefHeight="600.0" prefWidth="700.0">
+            <top>
+                <SplitPane dividerPositions="0.20630372492836677, 0.5" prefHeight="60.0" prefWidth="700.0" BorderPane.alignment="CENTER">
+                    <items>
+                        <ImageView fx:id="logo" fitHeight="60.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="homePage" prefHeight="32.0" prefWidth="600.0" text="Sealy Travel">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <ImageView fx:id="userProfilePhoto" fitHeight="60.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="" />
+                            </image>
+                        </ImageView>
+                    </items>
+                </SplitPane>
+            </top>
+            <left>
+                <SplitPane dividerPositions="0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                    <items>
+                        <MenuButton mnemonicParsing="false" text="Menu">
+                            <items>
+                                <MenuItem mnemonicParsing="false" text="Calendar" />
+                                <MenuItem mnemonicParsing="false" text="Diaries" />
+                                <MenuItem mnemonicParsing="false" text="Bookings" />
+                                <MenuItem mnemonicParsing="false" text="Messages" />
+                                <MenuItem mnemonicParsing="false" text="Expenses" />
+                                <MenuItem mnemonicParsing="false" text="Social" />
+                                <MenuItem mnemonicParsing="false" text="Settings" />
+                            </items>
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </MenuButton>
+                        <Label fx:id="calendarPage" text="Calendar">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="diaryPage" text="Diaries">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="bookingPage" text="Bookings">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="MessagePage" text="Messages">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="enpensesPage" text="Expenses">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="socialPage" text="Social">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="settingPage" text="Settings">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                    </items>
+                </SplitPane>
+            </left>
+        </BorderPane>
+    </children>
+</AnchorPane>
