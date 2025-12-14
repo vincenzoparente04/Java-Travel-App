@@ -11,6 +11,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.scene.Node;
 import facade.SessionFacade;
 
 import java.util.Objects;
@@ -23,6 +24,7 @@ public class LoginController {
     @FXML private RadioButton isUser;
     @FXML private RadioButton isProvider;
     @FXML private Label display;
+    private final SessionFacade loginFacade = new SessionFacade();
 
 
 
@@ -34,13 +36,27 @@ public class LoginController {
         String password = passwordField.getText();
         boolean provider = isProvider.isSelected();
 
-        boolean ok = sessionFacade.login(username, password, provider);
+        boolean ok = loginFacade.login(username, password, provider);
 
-        display.setVisible(true);
         if (ok) {
-            display.setText("Login Success!");
+            try {
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/pages/HomePage.fxml")
+                );
+                Parent root = loader.load();
+
+                Stage stage = (Stage) ((Node) event.getSource())
+                        .getScene().getWindow();
+
+                stage.setScene(new Scene(root));
+                stage.show();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         } else {
-            display.setText("Login Failed!");
+            display.setVisible(true);
+            display.setText("Login Failed");
         }
     }
 

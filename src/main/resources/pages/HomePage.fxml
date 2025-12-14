@@ -20,11 +20,11 @@
                                 <Font name="System Bold" size="24.0" />
                             </font>
                         </Label>
-                        <ImageView fx:id="userProfilePhoto" fitHeight="60.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
+<!--                        <ImageView fx:id="userProfilePhoto" fitHeight="60.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="" />
                             </image>
-                        </ImageView>
+                        </ImageView>-->
                     </items>
                 </SplitPane>
             </top>
