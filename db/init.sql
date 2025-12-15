@@ -5,3 +5,6 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 -- Insert data
+INSERT INTO users (username, password)
+VALUES ('test', '1234')
+ON CONFLICT DO NOTHING;
