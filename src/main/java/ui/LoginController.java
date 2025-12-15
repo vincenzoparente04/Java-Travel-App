@@ -18,7 +18,7 @@ import java.util.Objects;
 
 public class LoginController {
 
-    private final SessionFacade loginFacade = new SessionFacade.getInstance();
+    private final SessionFacade loginFacade = SessionFacade.getInstance();
     @FXML private TextField userNameField;
     @FXML private PasswordField passwordField;
     @FXML private RadioButton isUser;
