@@ -1,9 +1,10 @@
 package ui;
 
-//import facade.SessionFacade;
+import facade.SessionFacade;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -21,7 +22,7 @@ public class LoginController {
     @FXML private RadioButton isProvider;
     @FXML private Label display;
 
-    //private SessionFacade loginFacade = new SessionFacade();
+    private final SessionFacade loginFacade = SessionFacade.getInstance();
 
     @FXML protected void handleSubmitButtonAction(ActionEvent event) {
         System.out.println("SubmitButton");
@@ -29,25 +30,37 @@ public class LoginController {
         String password = passwordField.getText();
         boolean provider = isProvider.isSelected();
 
-        //boolean ok = loginFacade.login(username, password, provider);
-        /*
-        display.setVisible(true);
+        boolean ok = loginFacade.login(username, password);
+
         if (ok) {
-            display.setText("Login Success!");
+            try{
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/pages/HomePage.fxml"));
+                Parent root = loader.load();
+
+                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                stage.setScene(new Scene(root));
+                stage.show();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         } else {
-            display.setText("Login Failed!");
+            display.setVisible(true);
+            display.setText("Login Failed");
         }
-        */
     }
+
 
     @FXML protected void handleRegisterButtonAction(ActionEvent event) throws Exception{
         display.setVisible(true);
         display.setText("Pressed Register!");
 
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("RegisterPage.fxml")));
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/pages/RegisterPage.fxml")));
         Stage stage = new Stage();
         stage.setTitle("Register");
         stage.setScene(new Scene(root));
         stage.show();
     }
 }
+

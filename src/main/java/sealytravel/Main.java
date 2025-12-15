@@ -11,12 +11,16 @@ public class Main {
 
 
 
+        /*
         AbstractFactory f = AbstractFactory.getInstance();
         UserDAO userDAO = f.getUserDAO();
 
         AbstractUser newUser = new AbstractUser("Alessandra", "password");
         userDAO.add(newUser);
         System.out.println("Utilisateur inséré : " + newUser.getUsername());
+
+         */
+
 
         Application.launch(LoginFrame.class, args);
     }

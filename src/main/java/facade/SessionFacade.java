@@ -1,27 +1,51 @@
 package facade;
 
 import domain.AbstractUser;
-import persistance.dao.UserDAO;
-import persistance.factory.AbstractFactory;
+import services.UserManager;
 
 public class SessionFacade {
-    public boolean login(String username, String password, boolean isProvider) {
 
-        if (username == null || username.isEmpty()) return false;
-        if (password == null || password.isEmpty()) return false;
+    private static volatile SessionFacade instance;
 
-        AbstractFactory f = AbstractFactory.getInstance();
-        UserDAO userDAO = f.getUserDAO();
+    private final UserManager userManager;
+    private AbstractUser currentUser;
 
-        if (!isProvider) {
-            AbstractUser userDB = userDAO.getByUsername(username);
-            if (userDB == null) return false;
+    private SessionFacade() {
+        this.userManager = UserManager.getInstance();
+    }
 
-            return userDB.getUsername().equals(username)
-                    && userDB.getPassword().equals(password);
-
+    public static SessionFacade getInstance() {
+        if (instance == null) {
+            synchronized (SessionFacade.class) {
+                if (instance == null) {
+                    instance = new SessionFacade();
+                }
+            }
         }
+        return instance;
+    }
 
-        return username.equals("provider") && password.equals("8888");
+    public boolean login(String username, String password) {
+        AbstractUser user = userManager.login(username, password);
+        if (user == null) return false;
+
+        currentUser = user;
+        return true;
+    }
+
+    public boolean register(String username, String password) {
+        return userManager.register(username, password);
+    }
+
+    public void logout() {
+        currentUser = null;
+    }
+
+    public boolean isLoggedIn() {
+        return currentUser != null;
+    }
+
+    public AbstractUser getCurrentUser() {
+        return currentUser;
     }
 }
