@@ -1,6 +1,6 @@
 package ui;
 
-import facade.SessionFacade;
+//import facade.SessionFacade;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,20 +12,21 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import facade.SessionFacade;
 
 import java.util.Objects;
 
 public class LoginController {
+
+    private final SessionFacade loginFacade = new SessionFacade.getInstance();
     @FXML private TextField userNameField;
     @FXML private PasswordField passwordField;
     @FXML private RadioButton isUser;
     @FXML private RadioButton isProvider;
     @FXML private Label display;
 
-    private final SessionFacade loginFacade = SessionFacade.getInstance();
-
-    @FXML protected void handleSubmitButtonAction(ActionEvent event) {
-        System.out.println("SubmitButton");
+    @FXML
+    protected void handleSubmitButtonAction(ActionEvent event) {
         String username = userNameField.getText();
         String password = passwordField.getText();
         boolean provider = isProvider.isSelected();
@@ -51,7 +52,6 @@ public class LoginController {
         }
     }
 
-
     @FXML protected void handleRegisterButtonAction(ActionEvent event) throws Exception{
         display.setVisible(true);
         display.setText("Pressed Register!");
@@ -63,4 +63,3 @@ public class LoginController {
         stage.show();
     }
 }
-

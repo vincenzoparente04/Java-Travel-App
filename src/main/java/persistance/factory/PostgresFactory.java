@@ -9,9 +9,9 @@ import java.sql.SQLException;
 
 public class PostgresFactory extends AbstractFactory {
 
-    private static final String URL = "jdbc:postgresql://localhost:5441/sealytravel";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "postgres";
+    private static final String URL = "jdbc:postgresql://localhost:5441/alessandra";
+    private static final String USER = "alessandra";
+    private static final String PASSWORD = "alessandra";
 
     public PostgresFactory() {
         // no need to open connection here
