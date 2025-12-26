@@ -1,6 +1,5 @@
 package ui;
 
-//import facade.SessionFacade;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -41,6 +40,8 @@ public class LoginController {
 
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 stage.setScene(new Scene(root));
+                stage.setMaximized(true);
+                stage.centerOnScreen();
                 stage.show();
 
             } catch (Exception e) {

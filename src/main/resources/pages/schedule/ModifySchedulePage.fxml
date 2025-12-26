@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15.0" prefWidth="400.0" style="-fx-background-color: white;"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.schedule.ModifyScheduleController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <Label fx:id="formTitle" text="Nouvel Événement" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+        <Separator />
+
+        <Label text="Titre de l'événement" style="-fx-font-weight: bold;" />
+        <TextField fx:id="titleField" promptText="Ex: Voyage à Paris" />
+
+        <Label text="Description" style="-fx-font-weight: bold;" />
+        <TextArea fx:id="descriptionField" prefHeight="80.0" promptText="Détails du voyage..." wrapText="true" />
+
+        <HBox spacing="20.0">
+            <children>
+                <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+                    <children>
+                        <Label text="Date de début" style="-fx-font-weight: bold;" />
+                        <DatePicker fx:id="startDatePicker" maxWidth="Infinity" />
+                    </children>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+                    <children>
+                        <Label text="Date de fin" style="-fx-font-weight: bold;" />
+                        <DatePicker fx:id="endDatePicker" maxWidth="Infinity" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button fx:id="cancelButton" onAction="#handleCancel" text="Annuler" style="-fx-background-color: #ecf0f1;" />
+                <Button fx:id="saveButton" onAction="#handleSave" text="Enregistrer"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
+            </children>
+            <padding>
+                <Insets top="10.0" />
+            </padding>
+        </HBox>
+    </children>
+</VBox>
