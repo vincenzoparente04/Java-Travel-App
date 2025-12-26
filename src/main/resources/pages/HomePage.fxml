@@ -8,9 +8,12 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 
-<AnchorPane prefHeight="600.0" prefWidth="700.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8">
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="ui.MainPageController">
     <children>
-        <BorderPane layoutX="7.0" layoutY="7.0" prefHeight="600.0" prefWidth="700.0">
+        <BorderPane layoutX="7.0" layoutY="7.0" AnchorPane.topAnchor="0.0"
+                    AnchorPane.bottomAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0" fx:id="mainPane">
             <top>
                 <SplitPane dividerPositions="0.20630372492836677, 0.5" prefHeight="60.0" prefWidth="700.0" BorderPane.alignment="CENTER">
                     <items>
@@ -33,7 +36,7 @@
                     <items>
                         <MenuButton mnemonicParsing="false" text="Menu">
                             <items>
-                                <MenuItem mnemonicParsing="false" text="Calendar" />
+                                <MenuItem mnemonicParsing="false" text="Calendar" onAction="#showCalendarPage"/>
                                 <MenuItem mnemonicParsing="false" text="Diaries" />
                                 <MenuItem mnemonicParsing="false" text="Bookings" />
                                 <MenuItem mnemonicParsing="false" text="Messages" />
