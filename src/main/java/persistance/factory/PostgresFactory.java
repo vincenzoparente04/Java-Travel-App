@@ -1,7 +1,6 @@
 package persistance.factory;
 
-import persistance.dao.UserDAO;
-import persistance.dao.UserDAOPostgres;
+import persistance.dao.*;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -13,11 +12,7 @@ public class PostgresFactory extends AbstractFactory {
     private static final String USER = "postgres";
     private static final String PASSWORD = "postgres";
 
-    public PostgresFactory() {
-        // no need to open connection here
-    }
-
-    public Connection createConnection() throws SQLException {
+    private Connection createConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
@@ -26,7 +21,25 @@ public class PostgresFactory extends AbstractFactory {
         try {
             return new UserDAOPostgres(createConnection());
         } catch (SQLException e) {
-            throw new RuntimeException("Cannot create DB connection", e);
+            throw new RuntimeException("Cannot create DB connection (UserDAO)", e);
+        }
+    }
+
+    @Override
+    public ProductDAO getProductDAO() {
+        try {
+            return new ProductDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create DB connection (ProductDAO)", e);
+        }
+    }
+
+    @Override
+    public BookingDAO getBookingDAO() {
+        try {
+            return new BookingDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create DB connection (BookingDAO)", e);
         }
     }
 }
