@@ -1,6 +1,7 @@
 package persistance.factory;
 
-import persistance.dao.UserDAO;
+import persistance.dao.diary.DiaryDAO;
+import persistance.dao.user.UserDAO;
 import persistance.dao.schedule.ScheduleDAO;
 
 public abstract class AbstractFactory {
@@ -12,4 +13,6 @@ public abstract class AbstractFactory {
     public abstract UserDAO getUserDAO();
 
     public abstract ScheduleDAO getScheduleDAO();
+
+    public abstract DiaryDAO getDiaryDAO();
 }

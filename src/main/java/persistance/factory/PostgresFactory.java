@@ -1,7 +1,9 @@
 package persistance.factory;
 
-import persistance.dao.UserDAO;
-import persistance.dao.UserDAOPostgres;
+import persistance.dao.diary.DiaryDAO;
+import persistance.dao.diary.DiaryDAOPostgres;
+import persistance.dao.user.UserDAO;
+import persistance.dao.user.UserDAOPostgres;
 import persistance.dao.schedule.ScheduleDAO;
 import persistance.dao.schedule.ScheduleDAOPostgres;
 
@@ -36,6 +38,15 @@ public class PostgresFactory extends AbstractFactory {
     public ScheduleDAO getScheduleDAO() {
         try {
             return new ScheduleDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create DB connection", e);
+        }
+    }
+
+    @Override
+    public DiaryDAO getDiaryDAO() {
+        try {
+            return new DiaryDAOPostgres(createConnection());
         } catch (SQLException e) {
             throw new RuntimeException("Cannot create DB connection", e);
         }

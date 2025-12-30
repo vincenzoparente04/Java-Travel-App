@@ -17,3 +17,12 @@ CREATE TABLE IF NOT EXISTS schedule (
     endTime TIMESTAMP NOT NULL,
     userID VARCHAR(255) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS diary (
+    id SERIAL PRIMARY KEY,
+    diaryTitle VARCHAR(255) NOT NULL,
+    diaryContent TEXT,
+    initialDate TIMESTAMP NOT NULL,
+    lastModifiedDate TIMESTAMP NOT NULL,
+    userID VARCHAR(255) NOT NULL
+);

@@ -1,4 +1,4 @@
-package ui;
+package ui.login;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -57,7 +57,7 @@ public class LoginController {
         display.setVisible(true);
         display.setText("Pressed Register!");
 
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/pages/RegisterPage.fxml")));
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/pages/login/RegisterPage.fxml")));
         Stage stage = new Stage();
         stage.setTitle("Register");
         stage.setScene(new Scene(root));
