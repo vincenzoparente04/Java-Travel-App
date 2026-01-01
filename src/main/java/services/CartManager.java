@@ -2,6 +2,7 @@ package services;
 
 import domain.CartItem;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -27,7 +28,7 @@ public class CartManager {
         return cart;
     }
 
-    public void addToCart(long productId, int quantity) {
+    public void addToCart(long productId, int quantity, LocalDate bookingDate) {
         if (quantity <= 0) {
             quantity = 1;
         }
@@ -38,7 +39,7 @@ public class CartManager {
             return;
         }
 
-        cart.add(new CartItem(productId, quantity));
+        cart.add(new CartItem(productId, quantity, bookingDate));
     }
 
     public void removeFromCart(long productId) {

@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,8 +20,8 @@ public class CartController {
     @FXML private TableColumn<CartLine, String> nameCol;
     @FXML private TableColumn<CartLine, Integer> qtyCol;
     @FXML private TableColumn<CartLine, Double> totalCol;
+    @FXML private TableColumn<CartLine, LocalDate> dateCol;
 
-    @FXML private DatePicker datePicker;
     @FXML private Label statusLabel;
 
     private final SessionFacade session = SessionFacade.getInstance();
@@ -33,8 +34,9 @@ public class CartController {
         nameCol.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("name"));
         qtyCol.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("quantity"));
         totalCol.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("total"));
-
+        dateCol.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("bookingDate"));
         // carico i prodotti una volta (serve getAllProducts in facade)
+
         List<Product> products = session.getAllProducts();
         for (Product p : products) {
             productById.put(p.getId(), p);
@@ -57,7 +59,7 @@ public class CartController {
             String name = (p != null) ? p.getName() : ("Product #" + item.getProductId());
             double price = (p != null) ? p.getPrice() : 0.0;
 
-            lines.add(new CartLine(item.getProductId(), name, price, item.getQuantity()));
+            lines.add(new CartLine(item.getProductId(), name, price, item.getQuantity(), item.getBookingDate()));
         }
 
         cartTable.setItems(FXCollections.observableArrayList(lines));
@@ -78,13 +80,9 @@ public class CartController {
 
     @FXML
     private void buy() {
-        LocalDate date = datePicker.getValue();
-        if (date == null) {
-            statusLabel.setText("Select a date first");
-            return;
-        }
 
-        boolean ok = session.checkout(date);
+
+        boolean ok = session.checkout();
         if (ok) {
             statusLabel.setText("Booking created! Cart cleared.");
             refresh();

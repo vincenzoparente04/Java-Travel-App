@@ -12,14 +12,18 @@
 
         <TableView fx:id="productsTable" prefHeight="350.0">
             <columns>
-                <TableColumn fx:id="nameCol" text="Name" prefWidth="240"/>
+                <TableColumn fx:id="nameCol" text="Name" prefWidth="200"/>
                 <TableColumn fx:id="priceCol" text="Price" prefWidth="100"/>
+                <TableColumn fx:id="providerCol" text="Provider" prefWidth="100"/>
             </columns>
         </TableView>
 
         <HBox spacing="10">
             <Button text="Add selected to cart" onAction="#addSelectedToCart"/>
             <Label fx:id="statusLabel" text="" />
+
+            <Label text="Booking date"/>
+            <DatePicker fx:id="datePicker"/>
         </HBox>
 
         <Separator/>

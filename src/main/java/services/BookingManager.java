@@ -27,18 +27,21 @@ public class BookingManager {
         return instance;
     }
 
-    public boolean checkout(String username, LocalDate date, List<CartItem> cart) {
+    public boolean checkout(String username, List<CartItem> cart) {
         if (username == null || username.isBlank()) return false;
-        if (date == null) return false;
         if (cart == null || cart.isEmpty()) return false;
 
         for (CartItem item : cart) {
+
+            LocalDate bookingDate = item.getBookingDate();
+            if (bookingDate == null) return false;
+
             int quantity = item.getQuantity();
             if (quantity <= 0) quantity = 1;
 
 
             for (int i = 0; i < quantity; i++) {
-                bookingDAO.addBooking(username, item.getProductId(), date);
+                bookingDAO.addBooking(username, item.getProductId(), bookingDate);
             }
         }
 

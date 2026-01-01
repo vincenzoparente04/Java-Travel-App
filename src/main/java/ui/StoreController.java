@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class StoreController {
@@ -14,6 +15,9 @@ public class StoreController {
     @FXML private TableView<Product> productsTable;
     @FXML private TableColumn<Product, String> nameCol;
     @FXML private TableColumn<Product, Double> priceCol;
+    @FXML private TableColumn<Product, String> providerCol;
+
+    @FXML private DatePicker datePicker;
 
     @FXML private TextField newNameField;
     @FXML private TextField newDescField;
@@ -27,7 +31,7 @@ public class StoreController {
     public void initialize() {
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
-
+        providerCol.setCellValueFactory(new PropertyValueFactory<>("providerUsername"));
         refreshProducts();
     }
 
@@ -45,7 +49,13 @@ public class StoreController {
         }
 
         // qui presumo tu abbia: session.addToCart(productId, qty)
-        session.addToCart(p.getId(), 1);
+        LocalDate date = datePicker.getValue();
+
+        if (date==null) {
+            statusLabel.setText("Select a date first");
+        }
+
+        session.addToCart(p.getId(), 1, date);
         statusLabel.setText("Added to cart: " + p.getName());
     }
 

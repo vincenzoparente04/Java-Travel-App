@@ -75,8 +75,8 @@ public class SessionFacade {
         return cartManager.getCart();
     }
 
-    public void addToCart(long productId, int quantity) {
-        cartManager.addToCart(productId, quantity);
+    public void addToCart(long productId, int quantity, LocalDate bookingDate) {
+        cartManager.addToCart(productId, quantity, bookingDate);
     }
 
     public void removeFromCart(long productId) {
@@ -89,12 +89,11 @@ public class SessionFacade {
 
     // ---- CHECKOUT ----
 
-    public boolean checkout(LocalDate date) {
+    public boolean checkout() {
         if (currentUser == null) return false;
 
         return bookingManager.checkout(
                 currentUser.getUsername(),
-                date,
                 cartManager.getCart()
         );
     }
