@@ -3,19 +3,23 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.control.*?>
-<?import java.lang.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="600.0" prefWidth="700.0"
+            xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/8"
+            fx:controller="ui.HomePageController">
 
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="ui.MainPageController">
+
     <children>
         <BorderPane layoutX="7.0" layoutY="7.0" AnchorPane.topAnchor="0.0"
                     AnchorPane.bottomAnchor="0.0"
                     AnchorPane.leftAnchor="0.0"
                     AnchorPane.rightAnchor="0.0" fx:id="mainPane">
+
             <top>
-                <SplitPane dividerPositions="0.20630372492836677, 0.5" prefHeight="60.0" prefWidth="700.0" BorderPane.alignment="CENTER">
+                <SplitPane dividerPositions="0.206, 0.5" prefHeight="60.0" prefWidth="700.0">
                     <items>
                         <ImageView fx:id="logo" fitHeight="60.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true" />
                         <Label fx:id="homePage" prefHeight="32.0" prefWidth="600.0" text="Sealy Travel">
@@ -23,16 +27,16 @@
                                 <Font name="System Bold" size="24.0" />
                             </font>
                         </Label>
-                        <!--<ImageView fx:id="userProfilePhoto" fitHeight="60.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="" />
-                            </image>
-                        </ImageView>-->
                     </items>
                 </SplitPane>
             </top>
+
             <left>
-                <SplitPane dividerPositions="0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                <SplitPane dividerPositions="0.5,0.5,0.5,0.5,0.5,0.5,0.5"
+                           orientation="VERTICAL"
+                           prefHeight="200.0"
+                           prefWidth="200.0">
+
                     <items>
                         <MenuButton mnemonicParsing="false" text="Menu">
                             <items>
@@ -43,49 +47,38 @@
                                 <MenuItem mnemonicParsing="false" text="Expenses" />
                                 <MenuItem mnemonicParsing="false" text="Social" />
                                 <MenuItem mnemonicParsing="false" text="Settings" />
+                                <MenuItem mnemonicParsing="false" text="Store" onAction="#openStore"/>
+                                <MenuItem mnemonicParsing="false" text="Cart" onAction="#openCart"/>
+                                <MenuItem mnemonicParsing="false" text="Logout" onAction="#logout"/>
+                                <MenuItem text="Bookings" onAction="#openBookings"/>
                             </items>
-                            <font>
-                                <Font size="18.0" />
-                            </font>
+                            <font><Font size="18.0" /></font>
                         </MenuButton>
-                        <Label fx:id="calendarPage" text="Calendar">
-                            <font>
-                                <Font size="18.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="diaryPage" text="Diaries">
-                            <font>
-                                <Font size="18.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="bookingPage" text="Bookings">
-                            <font>
-                                <Font size="18.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="MessagePage" text="Messages">
-                            <font>
-                                <Font size="18.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="enpensesPage" text="Expenses">
-                            <font>
-                                <Font size="18.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="socialPage" text="Social">
-                            <font>
-                                <Font size="18.0" />
-                            </font>
-                        </Label>
-                        <Label fx:id="settingPage" text="Settings">
-                            <font>
-                                <Font size="18.0" />
-                            </font>
-                        </Label>
+
+                        <Button text="Store" onAction="#openStore">
+                            <font><Font size="18.0" /></font>
+                        </Button>
+
+                        <Button text="Cart" onAction="#openCart">
+                            <font><Font size="18.0" /></font>
+                        </Button>
+
+                        <Button text="Bookings" onAction="#openBookings">
+                            <font><Font size="18.0" /></font>
+                        </Button>
+
+                        <Button text="Settings">
+                            <font><Font size="18.0" /></font>
+                        </Button>
+
                     </items>
                 </SplitPane>
             </left>
+
+            <center>
+                <StackPane fx:id="contentPane" prefHeight="540.0" prefWidth="500.0"/>
+            </center>
+
         </BorderPane>
     </children>
 </AnchorPane>

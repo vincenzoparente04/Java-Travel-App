@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="480.0" prefHeight="540.0"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.StoreController">
+
+    <children>
+        <Label text="Store" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="productsTable" prefHeight="350.0">
+            <columns>
+                <TableColumn fx:id="nameCol" text="Name" prefWidth="200"/>
+                <TableColumn fx:id="priceCol" text="Price" prefWidth="100"/>
+                <TableColumn fx:id="providerCol" text="Provider" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="10">
+            <Button text="Add selected to cart" onAction="#addSelectedToCart"/>
+            <Label fx:id="statusLabel" text="" />
+
+            <Label text="Booking date"/>
+            <DatePicker fx:id="datePicker"/>
+        </HBox>
+
+        <Separator/>
+
+        <Label text="Add new product" style="-fx-font-weight: bold;"/>
+
+        <TextField fx:id="newNameField" promptText="Name..."/>
+        <TextField fx:id="newDescField" promptText="Description..."/>
+        <TextField fx:id="newPriceField" promptText="Price (e.g. 19.99)"/>
+
+        <Button text="Create product" onAction="#createProduct"/>
+    </children>
+</VBox>
