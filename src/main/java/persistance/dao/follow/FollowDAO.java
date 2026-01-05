@@ -1,4 +1,4 @@
-package persistance.dao;
+package persistance.dao.follow;
 
 import java.util.List;
 

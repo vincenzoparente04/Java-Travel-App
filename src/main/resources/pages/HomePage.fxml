@@ -45,7 +45,7 @@
                                 <MenuItem fx:id="menuBookings" text="Bookings" onAction="#openBookings"/>
                                 <MenuItem mnemonicParsing="false" text="Messages" />
                                 <MenuItem fx:id="expenses" text="Expenses" />
-                                <MenuItem fx:id="social" text="Social" onAction="#openFollowers"/>
+                                <MenuItem fx:id="social" text="Social" />
                                 <MenuItem mnemonicParsing="false" text="Settings" />
                                 <MenuItem fx:id="menuStore" text="Store" onAction="#openStore"/>
                                 <MenuItem fx:id="menuCart" text="Cart" onAction="#openCart"/>
@@ -54,10 +54,13 @@
                             <font><Font size="18.0" /></font>
                         </MenuButton>
 
-                        <Button text="Social" onAction="#openFollowers">
+                        <Button text="Calendar" onAction="#showCalendarPage">
                             <font><Font size="18.0" /></font>
                         </Button>
 
+                        <Button text="Social" onAction="#openFollowers">
+                            <font><Font size="18.0" /></font>
+                        </Button>
 
                         <Button text="Store" onAction="#openStore">
                             <font><Font size="18.0" /></font>
@@ -71,6 +74,10 @@
                             <font><Font size="18.0" /></font>
                         </Button>
 
+                        <Button text="Diary" onAction="#showDiaryPage">
+                            <font><Font size="18.0" /></font>
+                        </Button>
+
                         <Button text="Settings">
                             <font><Font size="18.0" /></font>
                         </Button>
@@ -78,7 +85,6 @@
                         <Button fx:id="profileButton" text="Profile" onAction="#openProfile">
                             <font><Font size="18.0" /></font>
                         </Button>
-
 
 
                     </items>

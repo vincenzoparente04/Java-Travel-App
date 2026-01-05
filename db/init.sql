@@ -47,3 +47,12 @@ CREATE TABLE IF NOT EXISTS follows (
     PRIMARY KEY (follower_username, followee_username)
 );
 
+
+CREATE TABLE IF NOT EXISTS diary (
+    id SERIAL PRIMARY KEY,
+    diaryTitle VARCHAR(255) NOT NULL,
+    diaryContent TEXT,
+    initialDate TIMESTAMP NOT NULL,
+    lastModifiedDate TIMESTAMP NOT NULL,
+    userID VARCHAR(255) NOT NULL
+);

@@ -1,6 +1,6 @@
 package services;
 
-import persistance.dao.UserDAO;
+import persistance.dao.user.UserDAO;
 import persistance.factory.AbstractFactory;
 import domain.AbstractUser;
 import domain.UserRole;

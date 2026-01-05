@@ -1,4 +1,4 @@
-package ui;
+package ui.login;
 
 import facade.SessionFacade;
 import javafx.event.ActionEvent;

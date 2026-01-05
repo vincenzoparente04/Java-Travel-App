@@ -1,4 +1,4 @@
-package persistance.dao;
+package persistance.dao.follow;
 
 import java.sql.*;
 import java.util.ArrayList;

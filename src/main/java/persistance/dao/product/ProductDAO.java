@@ -1,6 +1,5 @@
-package persistance.dao;
+package persistance.dao.product;
 
-import domain.AbstractUser;
 import domain.Product;
 
 import java.util.List;

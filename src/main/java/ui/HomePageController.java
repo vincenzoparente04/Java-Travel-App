@@ -54,7 +54,7 @@ public class HomePageController {
         }
 
         try {
-            loadCenter("/pages/StorePage.fxml");
+            loadCenter("/pages/schedule/SchedulePage.fxml");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -116,6 +116,15 @@ public class HomePageController {
     private void showCalendarPage(ActionEvent event) {
         try {
             loadCenter("/pages/schedule/SchedulePage.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void showDiaryPage(ActionEvent event) {
+        try {
+            loadCenter("/pages/diary/DiaryPage.fxml");
         } catch (IOException e) {
             e.printStackTrace();
         }

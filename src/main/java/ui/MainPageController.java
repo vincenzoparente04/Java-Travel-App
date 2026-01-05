@@ -21,6 +21,10 @@ public class MainPageController {
     private void showCalendarPage() {
         loadPage("/pages/schedule/SchedulePage.fxml");
     }
+    @FXML
+    private void showDiaryPage() {
+        loadPage("/pages/diary/DiaryPage.fxml");
+    }
 
     private void loadPage(String fxmlPath) {
         try {

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+<StackPane fx:id="cardRoot" prefHeight="150.0" prefWidth="120.0"
+           style="-fx-background-color: #fdfdfd; -fx-border-color: #ccc; -fx-border-radius: 5;"
+           xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.diary.DiaryCardController" onMouseClicked="#openDiary">
+    <children>
+        <VBox alignment="CENTER" spacing="10.0">
+            <padding><Insets top="10" bottom="10" left="5" right="5"/></padding>
+            <ImageView fx:id="iconBook" fitHeight="60.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+            <Label fx:id="diaryTitleLabel" text="Mon Journal" style="-fx-font-weight: bold;" />
+            <Label fx:id="diaryDateLabel" text="Modifié le : 30/12" style="-fx-font-size: 10px; -fx-text-fill: gray;" />
+        </VBox>
+
+        <HBox fx:id="actionOverlay" alignment="TOP_RIGHT" spacing="5.0" visible="false" style="-fx-background-color: rgba(255,255,255,0.7);">
+            <Button onAction="#handleEdit" text="✎" style="-fx-background-color: transparent;" />
+            <Button onAction="#handleDelete" text="×" style="-fx-background-color: transparent; -fx-text-fill: red;" />
+        </HBox>
+    </children>
+</StackPane>

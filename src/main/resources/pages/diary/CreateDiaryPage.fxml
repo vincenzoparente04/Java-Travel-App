@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.diary.CreateDiaryController" style="-fx-background-color: #f4f4f4;">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+    <children>
+        <Label text="Create New Diary" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+        <Separator/>
+
+        <VBox spacing="5.0">
+            <Label text="Diary Title" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="titleField" promptText="Ex: Summer Trip 2025" prefHeight="35.0"/>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label text="Description (Optional)" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="descField" prefHeight="100.0" promptText="What is this diary about?" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="10.0" alignment="CENTER_RIGHT">
+            <Button text="Cancel" onAction="#handleCancel" style="-fx-background-color: #bdc3c7;"/>
+            <Button text="Create Diary" onAction="#handleSave"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15;"/>
+        </HBox>
+    </children>
+</VBox>

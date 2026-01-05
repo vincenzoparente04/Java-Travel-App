@@ -1,6 +1,6 @@
 package services;
 
-import persistance.dao.FollowDAO;
+import persistance.dao.follow.FollowDAO;
 import persistance.dao.UserDAO;
 import persistance.factory.AbstractFactory;
 
