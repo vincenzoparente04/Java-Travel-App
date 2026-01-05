@@ -3,6 +3,8 @@ package services;
 import persistance.dao.user.UserDAO;
 import persistance.factory.AbstractFactory;
 import domain.AbstractUser;
+import domain.UserRole;
+
 
 public class UserManager {
 
@@ -39,9 +41,9 @@ public class UserManager {
         return user;
     }
 
-    public boolean register(String username, String password) {
+    public boolean register(String username, String password, UserRole role, String email, String country) {
         if (username == null || username.isBlank() ||
-                password == null || password.isBlank()) {
+                password == null || password.isBlank() || role ==null) {
             return false;
         }
         AbstractUser alreadyExisting = userDAO.getByUsername(username);
@@ -49,7 +51,7 @@ public class UserManager {
             return false;
         }
 
-        AbstractUser newUser = new AbstractUser(username, password);
+        AbstractUser newUser = new AbstractUser(username, password, role, email, country);
 
         userDAO.add(newUser);
 

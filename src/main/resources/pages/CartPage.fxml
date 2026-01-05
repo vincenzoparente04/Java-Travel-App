@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="480.0" prefHeight="540.0"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.CartController">
+
+    <children>
+        <Label text="Cart" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="cartTable" prefHeight="380.0">
+            <columns>
+                <TableColumn fx:id="nameCol" text="Product" prefWidth="240"/>
+                <TableColumn fx:id="qtyCol" text="Qty" prefWidth="60"/>
+                <TableColumn fx:id="totalCol" text="Total" prefWidth="120"/>
+                <TableColumn fx:id="dateCol" text="Date" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+
+        <HBox spacing="10">
+            <Button text="Remove selected" onAction="#removeSelected"/>
+            <Button text="Buy" onAction="#buy"/>
+            <Label fx:id="statusLabel" text=""/>
+        </HBox>
+    </children>
+</VBox>

@@ -28,7 +28,7 @@ public class LoginController {
     protected void handleSubmitButtonAction(ActionEvent event) {
         String username = userNameField.getText();
         String password = passwordField.getText();
-        boolean provider = isProvider.isSelected();
+        //boolean provider = isProvider.isSelected();
 
         boolean ok = loginFacade.login(username, password);
 
