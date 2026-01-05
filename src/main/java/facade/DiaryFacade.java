@@ -40,7 +40,8 @@ public class DiaryFacade {
     public void updateDiary(AbstractDiary diary) {
         diaryManager.updateDiary(diary);
     };
-    public void deleteDiary(int id) {
-        diaryManager.deleteDiary(id);
+    public void deleteDiary(int id, String userID) {
+        diaryManager.deleteDiary(id, userID);
     };
+
 }

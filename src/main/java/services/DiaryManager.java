@@ -41,7 +41,7 @@ public class DiaryManager {
     public void updateDiary(AbstractDiary diary) {
         diaryDAO.updateDiary(diary);
     };
-    public void deleteDiary(int id) {
-        diaryDAO.deleteDiary(id);
+    public void deleteDiary(int id, String userID) {
+        diaryDAO.deleteDiary(id, userID);
     };
 }

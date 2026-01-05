@@ -79,11 +79,31 @@ public class DiaryDAOPostgres implements DiaryDAO {
 
     @Override
     public void updateDiary(AbstractDiary diary) {
-
+        try {
+            PreparedStatement stmt = connection.prepareStatement(
+                    "UPDATE diary SET diaryContent=?, lastModifiedDate=? WHERE id=? and userID=?"
+            );
+            stmt.setString(1, diary.getDiaryContent());
+            stmt.setObject(2, diary.getLastModifiedDate());
+            stmt.setString(4, diary.getUserID());
+            stmt.setInt(3, diary.getId());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
-    public void deleteDiary(int id) {
-
+    public void deleteDiary(int id, String userID) {
+        try {
+            PreparedStatement stmt = connection.prepareStatement(
+                    "DELETE FROM diary WHERE id=? and userID=?"
+            );
+            stmt.setInt(1, id);
+            stmt.setString(2, userID);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

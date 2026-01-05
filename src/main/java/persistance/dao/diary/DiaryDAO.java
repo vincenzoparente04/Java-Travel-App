@@ -9,5 +9,5 @@ public interface DiaryDAO {
     AbstractDiary getDiaryById(int id);
     void addDiary(AbstractDiary diary);
     void updateDiary(AbstractDiary diary);
-    void deleteDiary(int id);
+    void deleteDiary(int id, String userID);
 }

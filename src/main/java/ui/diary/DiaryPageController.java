@@ -60,6 +60,7 @@ public class DiaryPageController implements Initializable {
                 Parent card = loader.load();
 
                 DiaryCardController controller = loader.getController();
+                controller.setParentController(this);
                 controller.setData(d);
 
                 diariesContainer.getChildren().add(card);
