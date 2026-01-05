@@ -1,7 +1,7 @@
 package services;
 
 import persistance.dao.follow.FollowDAO;
-import persistance.dao.UserDAO;
+import persistance.dao.user.UserDAO;
 import persistance.factory.AbstractFactory;
 
 import java.util.Collections;

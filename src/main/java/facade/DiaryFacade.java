@@ -31,8 +31,8 @@ public class DiaryFacade {
     public List<AbstractDiary> getAllDiaries(String userID) {
         return diaryManager.getAllDiaries(userID);
     };
-    public AbstractDiary getDiaryById(int id) {
-        return diaryManager.getDiaryById(id);
+    public AbstractDiary getDiaryById(int id, String userID) {
+        return diaryManager.getDiaryById(id, userID);
     };
     public void addDiary(AbstractDiary diary) {
         diaryManager.addDiary(diary);

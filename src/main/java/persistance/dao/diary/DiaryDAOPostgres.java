@@ -49,15 +49,41 @@ public class DiaryDAOPostgres implements DiaryDAO {
     }
 
     @Override
-    public AbstractDiary getDiaryById(int id) {
-        return null;
+    public AbstractDiary getDiaryById(int id, String userID) {
+
+        AbstractDiary diary = null;
+
+        try {
+            PreparedStatement stmt = connection.prepareStatement(
+                    "SELECT * FROM diary WHERE id = ? and userID = ?"
+            );
+            stmt.setInt(1, id);
+            stmt.setString(2, userID);
+
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                diary = new AbstractDiary(
+                        rs.getInt("id"),
+                        rs.getString("diaryTitle"),
+                        rs.getString("diaryContent"),
+                        rs.getObject("initialDate", LocalDate.class),
+                        rs.getObject("lastModifiedDate", LocalDate.class),
+                        rs.getString("userID")
+                );
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return diary;
     }
 
     @Override
     public void addDiary(AbstractDiary diary) {
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "INSERT INTO diary (diaryTitle, diaryContent, initialDate, lastModifiedDate, userID) VALUES (?, ?, ?, ?, ?)"
+                    "INSERT INTO diary (diaryTitle, diaryContent, initialDate, lastModifiedDate, userID) VALUES (?, ?, ?, ?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS
             );
             stmt.setString(1, diary.getDiaryTitle());
             stmt.setString(2, diary.getDiaryContent());
@@ -70,7 +96,9 @@ public class DiaryDAOPostgres implements DiaryDAO {
             if (affectedRows > 0) {
                 try (ResultSet rs = stmt.getGeneratedKeys()) {
                     if (rs.next()) {
-                        diary.setID(rs.getInt(1));
+                        int generatedId = rs.getInt(1);
+                        diary.setID(generatedId);
+                        System.out.println("Diary added with ID: " + generatedId);
                     }
                 }
             }

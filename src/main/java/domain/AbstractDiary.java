@@ -10,6 +10,10 @@ public class AbstractDiary {
     private LocalDate lastModifiedDate;
     private String userID;
 
+    public void setDiaryContent(String diaryContent) {
+        this.diaryContent = diaryContent;
+    }
+
     public int getId() {
         return id;
     }

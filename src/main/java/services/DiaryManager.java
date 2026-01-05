@@ -32,8 +32,8 @@ public class DiaryManager {
     public List<AbstractDiary> getAllDiaries(String userID) {
         return diaryDAO.getAllDiaries(userID);
     };
-    public AbstractDiary getDiaryById(int id) {
-        return diaryDAO.getDiaryById(id);
+    public AbstractDiary getDiaryById(int id, String userID) {
+        return diaryDAO.getDiaryById(id, userID);
     };
     public void addDiary(AbstractDiary diary) {
         diaryDAO.addDiary(diary);
