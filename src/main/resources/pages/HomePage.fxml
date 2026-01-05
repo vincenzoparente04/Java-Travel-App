@@ -40,17 +40,16 @@
                     <items>
                         <MenuButton mnemonicParsing="false" text="Menu">
                             <items>
-                                <MenuItem mnemonicParsing="false" text="Calendar" onAction="#showCalendarPage"/>
-                                <MenuItem mnemonicParsing="false" text="Diaries" />
-                                <MenuItem mnemonicParsing="false" text="Bookings" />
+                                <MenuItem fx:id="menuCalendar" text="Calendar" onAction="#showCalendarPage"/>
+                                <MenuItem fx:id="diaries" text="Diaries" />
+                                <MenuItem fx:id="menuBookings" text="Bookings" onAction="#openBookings"/>
                                 <MenuItem mnemonicParsing="false" text="Messages" />
-                                <MenuItem mnemonicParsing="false" text="Expenses" />
-                                <MenuItem mnemonicParsing="false" text="Social" />
+                                <MenuItem fx:id="expenses" text="Expenses" />
+                                <MenuItem fx:id="social" text="Social" />
                                 <MenuItem mnemonicParsing="false" text="Settings" />
-                                <MenuItem mnemonicParsing="false" text="Store" onAction="#openStore"/>
-                                <MenuItem mnemonicParsing="false" text="Cart" onAction="#openCart"/>
+                                <MenuItem fx:id="menuStore" text="Store" onAction="#openStore"/>
+                                <MenuItem fx:id="menuCart" text="Cart" onAction="#openCart"/>
                                 <MenuItem mnemonicParsing="false" text="Logout" onAction="#logout"/>
-                                <MenuItem text="Bookings" onAction="#openBookings"/>
                             </items>
                             <font><Font size="18.0" /></font>
                         </MenuButton>

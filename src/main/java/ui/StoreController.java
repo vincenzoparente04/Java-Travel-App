@@ -9,6 +9,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.time.LocalDate;
 import java.util.List;
+import javafx.scene.layout.VBox;
+import domain.AbstractUser;
 
 public class StoreController {
 
@@ -22,6 +24,8 @@ public class StoreController {
     @FXML private TextField newNameField;
     @FXML private TextField newDescField;
     @FXML private TextField newPriceField;
+    @FXML private VBox createProductPane;
+
 
     @FXML private Label statusLabel;
 
@@ -32,7 +36,18 @@ public class StoreController {
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
         providerCol.setCellValueFactory(new PropertyValueFactory<>("providerUsername"));
+
+
+        AbstractUser user = session.getCurrentUser();
+        if (user == null || !user.isProvider()) {
+            // Hide provider-only UI
+            createProductPane.setVisible(false);
+            createProductPane.setManaged(false);
+        }
+
         refreshProducts();
+
+
     }
 
     private void refreshProducts() {

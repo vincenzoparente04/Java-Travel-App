@@ -7,12 +7,15 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane prefHeight="525.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="ui.RegisterController">
+    <fx:define>
+        <ToggleGroup fx:id="roleGroup"/>
+    </fx:define>
     <children>
         <Button fx:id="register" layoutX="323.0" layoutY="454.0" mnemonicParsing="false" text="Register" onAction="#handleRegisterSubmit" />
         <TextField fx:id="emailField" layoutX="202.0" layoutY="114.0" promptText="Email..." />
         <TextField fx:id="nameField" layoutX="202.0" layoutY="210.0" promptText="Name..." />
-        <RadioButton fx:id="isUser" layoutX="202.0" layoutY="69.0" mnemonicParsing="false" selected="true" text="User" />
-        <RadioButton fx:id="isProvider" layoutX="282.0" layoutY="69.0" mnemonicParsing="false" text="Provider" />
+        <RadioButton fx:id="isUser" layoutX="202.0" layoutY="69.0" mnemonicParsing="false" selected="true" text="User" toggleGroup="$roleGroup" />
+        <RadioButton fx:id="isProvider" layoutX="282.0" layoutY="69.0" mnemonicParsing="false" text="Provider" toggleGroup="$roleGroup" />
         <Label layoutX="56.0" layoutY="69.0" text="Login Type" />
         <Label layoutX="56.0" layoutY="119.0" text="Email" />
         <Label layoutX="56.0" layoutY="215.0" text="Name" />

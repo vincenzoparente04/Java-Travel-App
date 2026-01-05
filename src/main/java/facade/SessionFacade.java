@@ -12,6 +12,9 @@ import domain.CartItem;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import domain.UserRole;
+
+
 
 public class SessionFacade {
 
@@ -51,8 +54,8 @@ public class SessionFacade {
         return true;
     }
 
-    public boolean register(String username, String password) {
-        return userManager.register(username, password);
+    public boolean register(String username, String password, UserRole role) {
+        return userManager.register(username, password, role);
     }
 
     public void logout() {

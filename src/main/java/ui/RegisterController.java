@@ -7,6 +7,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import domain.UserRole;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
+
 
 public class RegisterController {
 
@@ -14,6 +18,10 @@ public class RegisterController {
     @FXML private PasswordField passwordField;
     @FXML private PasswordField comfirmPasswordField;
     @FXML private Label display;
+
+    @FXML private RadioButton isUser;
+    @FXML private RadioButton isProvider;
+
 
     private final SessionFacade sessionFacade = SessionFacade.getInstance();
 
@@ -30,7 +38,18 @@ public class RegisterController {
             return;
         }
 
-        boolean ok = sessionFacade.register(newUsername, newPassword);
+        UserRole role;
+
+        if (isUser.isSelected()) {
+            role = UserRole.CUSTOMER;
+        } else if (isProvider.isSelected()) {
+            role = UserRole.PROVIDER;
+        } else {
+            if (display != null) display.setText("Please select a user type");
+            return;
+        }
+
+        boolean ok = sessionFacade.register(newUsername, newPassword, role);
 
         if (ok) {
             if (display != null) display.setText("Registered! You can login now.");

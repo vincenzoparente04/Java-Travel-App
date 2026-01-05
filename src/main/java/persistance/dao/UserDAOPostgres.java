@@ -8,6 +8,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import domain.UserRole;
+
 
 public class UserDAOPostgres implements UserDAO {
 
@@ -24,7 +26,7 @@ public class UserDAOPostgres implements UserDAO {
 
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "SELECT username, password FROM users Where username = ?"
+                    "SELECT username, password, role FROM users Where username = ?"
             );
             stmt.setString(1, username);
 
@@ -33,7 +35,8 @@ public class UserDAOPostgres implements UserDAO {
             if (rs.next()) {
                 user = new AbstractUser(
                         rs.getString("username"),
-                        rs.getString("password")
+                        rs.getString("password"),
+                        UserRole.valueOf(rs.getString("role"))
                 );
             }
 
@@ -50,14 +53,15 @@ public class UserDAOPostgres implements UserDAO {
         List<AbstractUser> list = new ArrayList<>();
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "SELECT id, name, email FROM users"
+                    "SELECT username, password, role FROM users"
             );
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
                 list.add(new AbstractUser(
                         rs.getString("username"),
-                        rs.getString("password")
+                        rs.getString("password"),
+                        UserRole.valueOf(rs.getString("role"))
                 ));
             }
 
@@ -69,10 +73,11 @@ public class UserDAOPostgres implements UserDAO {
     public void add(AbstractUser user) {
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "INSERT INTO users (username, password) VALUES (?, ?)"
+                    "INSERT INTO users (username, password, role) VALUES (?, ?, ?)"
             );
             stmt.setString(1, user.getUsername());
             stmt.setString(2, user.getPassword());
+            stmt.setString(3, user.getRole().name());
 
             stmt.executeUpdate();
 
