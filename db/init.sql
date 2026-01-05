@@ -38,3 +38,12 @@ CREATE TABLE IF NOT EXISTS schedule (
     endTime TIMESTAMP NOT NULL,
     userID VARCHAR(255) NOT NULL
 );
+
+-- followers management
+CREATE TABLE IF NOT EXISTS follows (
+    follower_username VARCHAR(255) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    followee_username VARCHAR(255) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (follower_username, followee_username)
+);
+

@@ -1,6 +1,7 @@
 package persistance.factory;
 
 import persistance.dao.BookingDAO;
+import persistance.dao.FollowDAO;
 import persistance.dao.ProductDAO;
 import persistance.dao.UserDAO;
 import persistance.dao.schedule.ScheduleDAO;
@@ -21,4 +22,5 @@ public abstract class AbstractFactory {
     public abstract ScheduleDAO getScheduleDAO();
     public abstract ProductDAO getProductDAO();
     public abstract BookingDAO getBookingDAO();
+    public abstract FollowDAO getFollowDAO();
 }

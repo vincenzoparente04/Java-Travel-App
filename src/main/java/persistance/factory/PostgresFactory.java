@@ -55,4 +55,13 @@ public class PostgresFactory extends AbstractFactory {
             throw new RuntimeException("Cannot create DB connection", e);
         }
     }
+
+    @Override
+    public FollowDAO getFollowDAO() {
+        try {
+            return new FollowDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create DB connection", e);
+        }
+    }
 }
