@@ -11,4 +11,5 @@ public interface UserDAO
     void add(AbstractUser user);
     void update(AbstractUser user);
     void delete(String username);
+    List<String> searchUsernames(String query, int limit);
 }

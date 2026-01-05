@@ -10,6 +10,8 @@ import persistance.dao.booking.BookingDAO;
 import persistance.dao.booking.BookingDAOPostgres;
 import persistance.dao.product.ProductDAO;
 import persistance.dao.product.ProductDAOPostgres;
+import persistance.dao.follow.FollowDAO;
+import persistance.dao.follow.FollowDAOPostgres;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -65,6 +67,15 @@ public class PostgresFactory extends AbstractFactory {
     public DiaryDAO getDiaryDAO() {
         try {
             return new DiaryDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create DB connection", e);
+        }
+    }
+
+    @Override
+    public FollowDAO getFollowDAO() {
+        try {
+            return new FollowDAOPostgres(createConnection());
         } catch (SQLException e) {
             throw new RuntimeException("Cannot create DB connection", e);
         }

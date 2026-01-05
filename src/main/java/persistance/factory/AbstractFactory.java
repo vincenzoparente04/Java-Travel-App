@@ -4,6 +4,7 @@ import persistance.dao.diary.DiaryDAO;
 import persistance.dao.user.UserDAO;
 import persistance.dao.booking.BookingDAO;
 import persistance.dao.product.ProductDAO;
+import persistance.dao.follow.FollowDAO;
 import persistance.dao.schedule.ScheduleDAO;
 
 public abstract class AbstractFactory {
@@ -24,4 +25,5 @@ public abstract class AbstractFactory {
     public abstract BookingDAO getBookingDAO();
 
     public abstract DiaryDAO getDiaryDAO();
+    public abstract FollowDAO getFollowDAO();
 }

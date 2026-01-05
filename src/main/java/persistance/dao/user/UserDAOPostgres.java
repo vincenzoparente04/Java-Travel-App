@@ -118,4 +118,32 @@ public class UserDAOPostgres implements UserDAO {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public List<String> searchUsernames(String query, int limit) {
+        List<String> results = new ArrayList<>();
+        if (query == null) return results;
+
+        String q = query.trim();
+        if (q.isEmpty()) return results;
+
+        if (limit <= 0) limit = 20;
+
+        try {
+            PreparedStatement stmt = connection.prepareStatement(
+                    "SELECT username FROM users WHERE username ILIKE ? ORDER BY username LIMIT ?"
+            );
+            stmt.setString(1, "%" + q + "%");
+            stmt.setInt(2, limit);
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                results.add(rs.getString("username"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return results;
+    }
+
 }

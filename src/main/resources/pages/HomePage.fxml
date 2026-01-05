@@ -41,7 +41,7 @@
                         <MenuButton mnemonicParsing="false" text="Menu">
                             <items>
                                 <MenuItem fx:id="menuCalendar" text="Calendar" onAction="#showCalendarPage"/>
-                                <MenuItem fx:id="diaries" text="Diaries" onAction="#showDiaryPage"/>
+                                <MenuItem fx:id="diaries" text="Diaries" />
                                 <MenuItem fx:id="menuBookings" text="Bookings" onAction="#openBookings"/>
                                 <MenuItem mnemonicParsing="false" text="Messages" />
                                 <MenuItem fx:id="expenses" text="Expenses" />
@@ -55,6 +55,10 @@
                         </MenuButton>
 
                         <Button text="Calendar" onAction="#showCalendarPage">
+                            <font><Font size="18.0" /></font>
+                        </Button>
+
+                        <Button text="Social" onAction="#openFollowers">
                             <font><Font size="18.0" /></font>
                         </Button>
 

@@ -130,4 +130,13 @@ public class HomePageController {
         }
     }
 
+    @FXML
+    private void openFollowers (ActionEvent event) {
+        try {
+            loadCenter("/pages/FollowersPage.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
