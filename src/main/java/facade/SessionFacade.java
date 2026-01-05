@@ -54,8 +54,8 @@ public class SessionFacade {
         return true;
     }
 
-    public boolean register(String username, String password, UserRole role) {
-        return userManager.register(username, password, role);
+    public boolean register(String username, String password, UserRole role, String email, String country) {
+        return userManager.register(username, password, role, email, country);
     }
 
     public void logout() {

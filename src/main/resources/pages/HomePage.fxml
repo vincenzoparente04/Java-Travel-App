@@ -70,6 +70,11 @@
                             <font><Font size="18.0" /></font>
                         </Button>
 
+                        <Button fx:id="profileButton" text="Profile" onAction="#openProfile">
+                            <font><Font size="18.0" /></font>
+                        </Button>
+
+
                     </items>
                 </SplitPane>
             </left>

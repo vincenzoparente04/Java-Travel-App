@@ -88,6 +88,16 @@ public class HomePageController {
     }
 
     @FXML
+    private void openProfile() {
+        try {
+            loadCenter("/pages/ProfilePage.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
     private void logout(ActionEvent event) {
         try {
             session.logout();

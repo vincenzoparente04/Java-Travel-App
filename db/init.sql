@@ -2,7 +2,11 @@
 CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(255) PRIMARY KEY,
     password VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'USER' -- 'USER' o 'PROVIDER'
+    role VARCHAR(20) NOT NULL DEFAULT 'CUSTOMER', -- CUSTOMER or PROVIDER
+
+
+    email VARCHAR(255),
+    country VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS products (
@@ -22,8 +26,8 @@ CREATE TABLE IF NOT EXISTS bookings (
 
 
 -- Insert data
-INSERT INTO users (username, password)
-VALUES ('test', '1234')
+INSERT INTO users (username, password, role, email, country)
+VALUES ('test', '1234',  'CUSTOMER', 'test@sealmail.se', 'Denmark')
 ON CONFLICT DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS schedule (

@@ -18,6 +18,9 @@ public class RegisterController {
     @FXML private PasswordField passwordField;
     @FXML private PasswordField comfirmPasswordField;
     @FXML private Label display;
+    @FXML private TextField emailField;
+    @FXML private TextField countryField;
+
 
     @FXML private RadioButton isUser;
     @FXML private RadioButton isProvider;
@@ -30,6 +33,9 @@ public class RegisterController {
         String newUsername = userNameField.getText();
         String newPassword = passwordField.getText();
         String confirm = comfirmPasswordField.getText();
+        String email = emailField.getText();
+        String country = countryField.getText();
+
 
         if (display != null) display.setVisible(true);
 
@@ -37,6 +43,13 @@ public class RegisterController {
             if (display != null) display.setText("Passwords do not match");
             return;
         }
+
+        if (email == null || email.isBlank()
+                || country == null || country.isBlank()) {
+            display.setText("Please fill in all required fields");
+            return;
+        }
+
 
         UserRole role;
 
@@ -49,7 +62,7 @@ public class RegisterController {
             return;
         }
 
-        boolean ok = sessionFacade.register(newUsername, newPassword, role);
+        boolean ok = sessionFacade.register(newUsername, newPassword, role, email, country);
 
         if (ok) {
             if (display != null) display.setText("Registered! You can login now.");

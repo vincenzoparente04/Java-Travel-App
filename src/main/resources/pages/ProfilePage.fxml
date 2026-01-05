@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.ProfileController"
+            prefWidth="400"
+            prefHeight="300">
+
+    <children>
+        <VBox spacing="15"
+              layoutX="40"
+              layoutY="40">
+
+            <Label text="Profile">
+                <font>
+                    <Font size="24"/>
+                </font>
+            </Label>
+
+            <HBox spacing="10">
+                <Label text="Username:"/>
+                <Label fx:id="usernameLabel"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Label text="Role:"/>
+                <Label fx:id="roleLabel"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Label text="Email:"/>
+                <Label fx:id="emailLabel"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Label text="Country:"/>
+                <Label fx:id="countryLabel"/>
+            </HBox>
+
+        </VBox>
+    </children>
+</AnchorPane>

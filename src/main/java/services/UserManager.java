@@ -41,7 +41,7 @@ public class UserManager {
         return user;
     }
 
-    public boolean register(String username, String password, UserRole role) {
+    public boolean register(String username, String password, UserRole role, String email, String country) {
         if (username == null || username.isBlank() ||
                 password == null || password.isBlank() || role ==null) {
             return false;
@@ -51,7 +51,7 @@ public class UserManager {
             return false;
         }
 
-        AbstractUser newUser = new AbstractUser(username, password, role);
+        AbstractUser newUser = new AbstractUser(username, password, role, email, country);
 
         userDAO.add(newUser);
 

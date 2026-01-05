@@ -26,7 +26,8 @@ public class UserDAOPostgres implements UserDAO {
 
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "SELECT username, password, role FROM users Where username = ?"
+                    "SELECT username, password, role, email, country " +
+                            "FROM users WHERE username = ?"
             );
             stmt.setString(1, username);
 
@@ -36,8 +37,11 @@ public class UserDAOPostgres implements UserDAO {
                 user = new AbstractUser(
                         rs.getString("username"),
                         rs.getString("password"),
-                        UserRole.valueOf(rs.getString("role"))
+                        UserRole.valueOf(rs.getString("role")),
+                        rs.getString("email"),
+                        rs.getString("country")
                 );
+
             }
 
         } catch (SQLException e) {
@@ -53,7 +57,7 @@ public class UserDAOPostgres implements UserDAO {
         List<AbstractUser> list = new ArrayList<>();
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "SELECT username, password, role FROM users"
+                    "SELECT username, password, role, email, country FROM users"
             );
             ResultSet rs = stmt.executeQuery();
 
@@ -61,7 +65,9 @@ public class UserDAOPostgres implements UserDAO {
                 list.add(new AbstractUser(
                         rs.getString("username"),
                         rs.getString("password"),
-                        UserRole.valueOf(rs.getString("role"))
+                        UserRole.valueOf(rs.getString("role")),
+                        rs.getString("email"),
+                        rs.getString("country")
                 ));
             }
 
@@ -73,11 +79,13 @@ public class UserDAOPostgres implements UserDAO {
     public void add(AbstractUser user) {
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "INSERT INTO users (username, password, role) VALUES (?, ?, ?)"
+                    "INSERT INTO users (username, password, role, email, country) VALUES (?, ?, ?, ?, ?)"
             );
             stmt.setString(1, user.getUsername());
             stmt.setString(2, user.getPassword());
             stmt.setString(3, user.getRole().name());
+            stmt.setString(4, user.getEmail());
+            stmt.setString(5, user.getCountry());
 
             stmt.executeUpdate();
 
