@@ -17,9 +17,9 @@ import java.sql.SQLException;
 
 public class PostgresFactory extends AbstractFactory {
 
-    private static final String URL = "jdbc:postgresql://localhost:5441/sealytravel";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "postgres";
+    private static final String URL = "jdbc:postgresql://ep-wild-surf-agg2qxqp-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require";
+    private static final String USER = "neondb_owner";
+    private static final String PASSWORD = "npg_6fBY2VOrSWox";
 
     private Connection createConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
