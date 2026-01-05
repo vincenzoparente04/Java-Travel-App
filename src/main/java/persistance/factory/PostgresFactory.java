@@ -48,6 +48,24 @@ public class PostgresFactory extends AbstractFactory {
     }
 
     @Override
+    public ConversationDAO getConversationDAO() {
+        try {
+            return new ConversationDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create ConversationDAO", e);
+        }
+    }
+
+    @Override
+    public MessageDAO getMessageDAO() {
+        try {
+            return new MessageDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create MessageDAO", e);
+        }
+    }
+
+    @Override
     public ScheduleDAO getScheduleDAO() {
         try {
             return new ScheduleDAOPostgres(createConnection());

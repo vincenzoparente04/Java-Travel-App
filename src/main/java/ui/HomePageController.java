@@ -75,4 +75,11 @@ public class HomePageController {
         }
     }
 
+    public void openMessages(ActionEvent actionEvent) {
+        try {
+            loadCenter("/pages/ConversationListPage.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
