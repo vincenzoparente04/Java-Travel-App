@@ -1,4 +1,4 @@
-package ui;
+package ui.product;
 
 import domain.CartItem;
 import domain.CartLine;
@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

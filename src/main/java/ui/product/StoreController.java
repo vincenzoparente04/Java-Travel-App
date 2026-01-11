@@ -1,4 +1,4 @@
-package ui;
+package ui.product;
 
 import domain.Product;
 import facade.SessionFacade;

@@ -1,9 +1,7 @@
 package services;
 
 import domain.AbstractDiary;
-import domain.AbstractSchedule;
 import persistance.dao.diary.DiaryDAO;
-import persistance.dao.schedule.ScheduleDAO;
 import persistance.factory.AbstractFactory;
 
 import java.util.List;

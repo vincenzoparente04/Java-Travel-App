@@ -1,0 +1,144 @@
+@startuml
+class domain.AbstractUser {
+- String username
+- String password
+- UserRole role
+- String email
+- String country
++ String getUsername()
++ String getPassword()
++ UserRole getRole()
++ String getEmail()
++ String getCountry()
++ boolean isCustomer()
++ boolean isProvider()
+}
+
+
+abstract class persistance.factory.AbstractFactory {
+- {static} AbstractFactory instance
++ {static} AbstractFactory getInstance()
++ {abstract}UserDAO getUserDAO()
++ {abstract}ScheduleDAO getScheduleDAO()
++ {abstract}ProductDAO getProductDAO()
++ {abstract}BookingDAO getBookingDAO()
++ {abstract}DiaryDAO getDiaryDAO()
++ {abstract}FollowDAO getFollowDAO()
++ {abstract}ConversationDAO getConversationDAO()
++ {abstract}MessageDAO getMessageDAO()
+}
+
+
+class persistance.factory.PostgresFactory {
+- {static} String URL
+- {static} String USER
+- {static} String PASSWORD
+- Connection createConnection()
++ UserDAO getUserDAO()
++ ProductDAO getProductDAO()
++ BookingDAO getBookingDAO()
++ ConversationDAO getConversationDAO()
++ MessageDAO getMessageDAO()
++ ScheduleDAO getScheduleDAO()
++ DiaryDAO getDiaryDAO()
++ FollowDAO getFollowDAO()
+}
+
+
+class facade.SessionFacade {
+- {static} SessionFacade instance
+- UserManager userManager
+- CartManager cartManager
+- BookingManager bookingManager
+- ProductManager productManager
+- AbstractUser currentUser
++ {static} SessionFacade getInstance()
++ boolean login(String,String)
++ boolean register(String,String,UserRole,String,String)
++ void logout()
++ boolean isLoggedIn()
++ AbstractUser getCurrentUser()
++ List<CartItem> getCart()
++ void addToCart(long,int,LocalDate)
++ void removeFromCart(long)
++ void clearCart()
++ boolean checkout()
++ List<Product> getAllProducts()
++ boolean addProduct(String,String,double)
++ List<domain.Booking> getMyBookings()
+}
+
+
+class persistance.dao.user.UserDAOPostgres {
+- Connection connection
++ AbstractUser getByUsername(String)
++ List<AbstractUser> getUsers()
++ void add(AbstractUser)
++ void update(AbstractUser)
++ void delete(String)
++ List<String> searchUsernames(String,int)
+}
+
+
+class services.UserManager {
+- {static} UserManager instance
+- UserDAO userDAO
++ {static} UserManager getInstance()
++ AbstractUser login(String,String)
++ boolean register(String,String,UserRole,String,String)
+}
+
+
+enum domain.UserRole {
++  CUSTOMER
++  PROVIDER
+}
+
+class ui.user.RegisterController {
+- TextField userNameField
+- PasswordField passwordField
+- PasswordField comfirmPasswordField
+- Label display
+- TextField emailField
+- TextField countryField
+- RadioButton isUser
+- RadioButton isProvider
+- SessionFacade sessionFacade
+# void handleRegisterSubmit(ActionEvent)
+}
+
+
+interface persistance.dao.user.UserDAO {
+~ AbstractUser getByUsername(String)
+~ List<AbstractUser> getUsers()
+~ void add(AbstractUser)
+~ void update(AbstractUser)
+~ void delete(String)
+~ List<String> searchUsernames(String,int)
+}
+
+class ui.user.LoginController {
+- SessionFacade loginFacade
+- TextField userNameField
+- PasswordField passwordField
+- RadioButton isUser
+- RadioButton isProvider
+- Label display
+# void handleSubmitButtonAction(ActionEvent)
+# void handleRegisterButtonAction(ActionEvent)
+}
+
+
+ui.login.LoginPage <-- ui.user.LoginController
+ui.login.RegisterPage <-- ui.user.RegisterController
+
+persistance.factory.PostgresFactory --> persistance.dao.user.UserDAOPostgres
+services.UserManager --> persistance.dao.user.UserDAO
+services.UserManager --> domain.AbstractUser
+facade.SessionFacade --> services.UserManager
+ui.user.RegisterController --> facade.SessionFacade
+ui.user.LoginController --> facade.SessionFacade
+
+persistance.factory.AbstractFactory <|-- persistance.factory.PostgresFactory
+persistance.dao.user.UserDAO <|.. persistance.dao.user.UserDAOPostgres
+@enduml

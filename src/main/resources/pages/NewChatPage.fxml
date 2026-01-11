@@ -8,7 +8,7 @@
 
 <VBox  xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ui.NewChatController"
+            fx:controller="ui.message.NewChatController"
        spacing="15"
        alignment="CENTER"
        prefWidth="300"

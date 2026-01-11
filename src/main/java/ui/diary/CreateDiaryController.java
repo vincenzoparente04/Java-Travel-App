@@ -2,7 +2,6 @@ package ui.diary;
 
 import domain.AbstractDiary;
 import facade.DiaryFacade;
-import facade.ScheduleFacade;
 import facade.SessionFacade;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;

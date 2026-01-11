@@ -1,4 +1,4 @@
-package ui;
+package ui.conversation;
 
 import domain.Conversation;
 import facade.ChatFacade;
@@ -13,6 +13,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextInputDialog;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import ui.message.ChatroomController;
 
 import java.io.IOException;
 

@@ -1,0 +1,160 @@
+@startuml
+class services.FollowersManager {
+- {static} FollowersManager instance
+- FollowDAO followDAO
+- UserDAO userDAO
++ {static} FollowersManager getInstance()
++ boolean follow(String,String)
++ boolean unfollow(String,String)
++ List<String> getFollowersOf(String)
++ List<String> getFollowingOf(String)
++ List<String> searchUsers(String)
++ boolean isFollowing(String,String)
+- boolean isBlank(String)
+}
+
+
+class domain.AbstractUser {
+- String username
+- String password
+- UserRole role
+- String email
+- String country
++ String getUsername()
++ String getPassword()
++ UserRole getRole()
++ String getEmail()
++ String getCountry()
++ boolean isCustomer()
++ boolean isProvider()
+}
+
+
+abstract class persistance.factory.AbstractFactory {
+- {static} AbstractFactory instance
++ {static} AbstractFactory getInstance()
++ {abstract}UserDAO getUserDAO()
++ {abstract}ScheduleDAO getScheduleDAO()
++ {abstract}ProductDAO getProductDAO()
++ {abstract}BookingDAO getBookingDAO()
++ {abstract}DiaryDAO getDiaryDAO()
++ {abstract}FollowDAO getFollowDAO()
++ {abstract}ConversationDAO getConversationDAO()
++ {abstract}MessageDAO getMessageDAO()
+}
+
+
+class ui.follow.FollowersController {
+- TextField searchField
+- Label messageLabel
+- TableView<UserRow> resultsTable
+- TableColumn<UserRow,String> usernameCol
+- TableColumn<UserRow,String> statusCol
+- ListView<String> followingList
+- ListView<String> followersList
+- SocialFacade facade
++ void initialize()
+- void search()
+- void followSelected()
+- void unfollowSelected()
+- void refreshLists(javafx.event.ActionEvent)
+}
+
+
+class ui.follow.FollowersController$UserRow {
+- String username
+- String status
++ String getUsername()
++ String getStatus()
+}
+
+
+class persistance.dao.follow.FollowDAOPostgres {
+- Connection connection
++ boolean follow(String,String)
++ boolean unfollow(String,String)
++ boolean isFollowing(String,String)
++ List<String> getFollowers(String)
++ List<String> getFollowing(String)
+}
+
+
+class persistance.factory.PostgresFactory {
+- {static} String URL
+- {static} String USER
+- {static} String PASSWORD
+- Connection createConnection()
++ UserDAO getUserDAO()
++ ProductDAO getProductDAO()
++ BookingDAO getBookingDAO()
++ ConversationDAO getConversationDAO()
++ MessageDAO getMessageDAO()
++ ScheduleDAO getScheduleDAO()
++ DiaryDAO getDiaryDAO()
++ FollowDAO getFollowDAO()
+}
+
+
+class facade.SessionFacade {
+- {static} SessionFacade instance
+- UserManager userManager
+- CartManager cartManager
+- BookingManager bookingManager
+- ProductManager productManager
+- AbstractUser currentUser
++ {static} SessionFacade getInstance()
++ boolean login(String,String)
++ boolean register(String,String,UserRole,String,String)
++ void logout()
++ boolean isLoggedIn()
++ AbstractUser getCurrentUser()
++ List<CartItem> getCart()
++ void addToCart(long,int,LocalDate)
++ void removeFromCart(long)
++ void clearCart()
++ boolean checkout()
++ List<Product> getAllProducts()
++ boolean addProduct(String,String,double)
++ List<domain.Booking> getMyBookings()
+}
+
+
+interface persistance.dao.follow.FollowDAO {
+~ boolean follow(String,String)
+~ boolean unfollow(String,String)
+~ boolean isFollowing(String,String)
+~ List<String> getFollowers(String)
+~ List<String> getFollowing(String)
+}
+
+class facade.SocialFacade {
+- {static} SocialFacade instance
+- FollowersManager followersManager
+- SessionFacade session
+~ AbstractUser currentUser
++ {static} SocialFacade getInstance()
++ boolean followUser(String)
++ boolean unfollowUser(String)
++ List<String> getMyFollowers()
++ List<String> getMyFollowing()
++ boolean isFollowing(String)
++ List<String> searchUsers(String)
+}
+
+
+ui.FollowersPage <-- ui.follow.FollowersController
+
+persistance.factory.PostgresFactory --> persistance.dao.follow.FollowDAOPostgres
+services.FollowersManager --> persistance.dao.follow.FollowDAO
+services.FollowersManager --> domain.AbstractUser
+facade.SocialFacade --> services.FollowersManager
+
+ui.follow.FollowersController --> facade.SocialFacade
+ui.follow.FollowersController --> facade.SessionFacade
+
+
+
+ui.follow.FollowersController +.. ui.follow.FollowersController$UserRow
+persistance.dao.follow.FollowDAO <|.. persistance.dao.follow.FollowDAOPostgres
+persistance.factory.AbstractFactory <|-- persistance.factory.PostgresFactory
+@enduml

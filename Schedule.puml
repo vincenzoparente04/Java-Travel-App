@@ -1,0 +1,218 @@
+@startuml
+interface persistance.dao.schedule.ScheduleDAO {
+~ List<AbstractSchedule> getAllSchedules(String)
+~ AbstractSchedule getScheduleById(int)
+~ void addSchedule(AbstractSchedule)
+~ void updateSchedule(AbstractSchedule)
+~ void deleteSchedule(int)
+}
+
+class domain.AbstractUser {
+- String username
+- String password
+- UserRole role
+- String email
+- String country
++ String getUsername()
++ String getPassword()
++ UserRole getRole()
++ String getEmail()
++ String getCountry()
++ boolean isCustomer()
++ boolean isProvider()
+}
+
+
+class ui.schedule.CreateScheduleController {
+- Label formTitle
+- TextField titleField
+- TextArea descriptionField
+- DatePicker startDatePicker
+- DatePicker endDatePicker
+~ ScheduleFacade scheduleFacade
+~ SessionFacade sessionFacade
+- int currentEventId
+- boolean isSaveClicked
+- void handleSave()
+- void handleCancel()
+- boolean validateInput()
+- void closeWindow()
++ boolean isSaveClicked()
++ String getTitle()
++ String getDescription()
++ LocalDate getStartDate()
++ LocalDate getEndDate()
+}
+
+
+class facade.ScheduleFacade {
+- {static} ScheduleFacade instance
+- ScheduleManager scheduleManager
+- AbstractUser currentUser
++ {static} ScheduleFacade getInstance()
++ List<AbstractSchedule> getAllSchedules(String)
++ AbstractSchedule getScheduleById(int)
++ void addSchedule(AbstractSchedule)
++ void updateSchedule(AbstractSchedule)
++ void deleteSchedule(int)
+}
+
+
+class ui.schedule.ScheduleController {
+- GridPane calendarGrid
+- Label monthTitle
+- ScheduleFacade scheduleFacade
+- SessionFacade sessionFacade
+- LocalDate datePivot
++ void initialize()
+- void handlePreviousMonth()
+- void handleNextMonth()
+- void handleNewEvent()
+- void drawCalendar()
+- HBox createEventButton(AbstractSchedule)
+}
+
+
+class facade.SessionFacade {
+- {static} SessionFacade instance
+- UserManager userManager
+- CartManager cartManager
+- BookingManager bookingManager
+- ProductManager productManager
+- AbstractUser currentUser
++ {static} SessionFacade getInstance()
++ boolean login(String,String)
++ boolean register(String,String,UserRole,String,String)
++ void logout()
++ boolean isLoggedIn()
++ AbstractUser getCurrentUser()
++ List<CartItem> getCart()
++ void addToCart(long,int,LocalDate)
++ void removeFromCart(long)
++ void clearCart()
++ boolean checkout()
++ List<Product> getAllProducts()
++ boolean addProduct(String,String,double)
++ List<domain.Booking> getMyBookings()
+}
+
+
+class services.ScheduleManager {
+- {static} ScheduleManager instance
+- ScheduleDAO scheduleDAO
++ {static} ScheduleManager getInstance()
++ List<AbstractSchedule> getAllSchedules(String)
++ AbstractSchedule getScheduleById(int)
++ void addSchedule(AbstractSchedule)
++ void updateSchedule(AbstractSchedule)
++ void deleteSchedule(int)
+}
+
+
+class ui.schedule.ModifyScheduleController {
+- Label formTitle
+- TextField titleField
+- TextArea descriptionField
+- DatePicker startDatePicker
+- DatePicker endDatePicker
+~ ScheduleFacade scheduleFacade
+~ SessionFacade sessionFacade
+- int currentEventId
+- boolean isSaveClicked
++ void setEventData(AbstractSchedule)
+- void handleSave()
+- void handleCancel()
+- boolean validateInput()
+- void closeWindow()
++ boolean isSaveClicked()
++ String getTitle()
++ String getDescription()
++ LocalDate getStartDate()
++ LocalDate getEndDate()
+}
+
+
+class persistance.dao.schedule.ScheduleDAOPostgres {
+- Connection connection
++ List<AbstractSchedule> getAllSchedules(String)
++ AbstractSchedule getScheduleById(int)
++ void addSchedule(AbstractSchedule)
++ void updateSchedule(AbstractSchedule)
++ void deleteSchedule(int)
+}
+
+class persistance.factory.PostgresFactory {
+- {static} String URL
+- {static} String USER
+- {static} String PASSWORD
+- Connection createConnection()
++ UserDAO getUserDAO()
++ ProductDAO getProductDAO()
++ BookingDAO getBookingDAO()
++ ConversationDAO getConversationDAO()
++ MessageDAO getMessageDAO()
++ ScheduleDAO getScheduleDAO()
++ DiaryDAO getDiaryDAO()
++ FollowDAO getFollowDAO()
+}
+
+class persistance.factory.AbstractFactory {
+- {static} AbstractFactory instance
++ {static} AbstractFactory getInstance()
++ {abstract}UserDAO getUserDAO()
++ {abstract}ScheduleDAO getScheduleDAO()
++ {abstract}ProductDAO getProductDAO()
++ {abstract}BookingDAO getBookingDAO()
++ {abstract}DiaryDAO getDiaryDAO()
++ {abstract}FollowDAO getFollowDAO()
++ {abstract}ConversationDAO getConversationDAO()
++ {abstract}MessageDAO getMessageDAO()
+}
+
+class persistance.dao.schedule.ScheduleDAOPostgresTest {
+- ScheduleManager scheduleManager
++ void testInsertAndFindSchedule()
++ void testAddSchedule()
++ void testUpdateSchedule()
+}
+
+
+class domain.AbstractSchedule {
+- int id
+- String scheduleName
+- LocalDate startTime
+- LocalDate endTime
+- String scheduleDescription
+- String userID
++ int getID()
++ String getUserID()
++ String getScheduleDescription()
++ String getScheduleName()
++ LocalDate getStartTime()
++ LocalDate getEndTime()
++ void setID(int)
++ void setScheduleDescription(String)
++ void setScheduleName(String)
+}
+
+ui.schedule.CreateSchedulePage <-- ui.schedule.CreateScheduleController
+ui.schedule.SchedulePage <-- ui.schedule.ScheduleController
+ui.schedule.ModifySchedulePage <-- ui.schedule.ModifyScheduleController
+
+persistance.factory.PostgresFactory --> persistance.dao.schedule.ScheduleDAOPostgres
+services.ScheduleManager --> persistance.dao.schedule.ScheduleDAO
+services.ScheduleManager --> domain.AbstractSchedule
+facade.ScheduleFacade --> services.ScheduleManager
+ui.schedule.ScheduleController --> facade.ScheduleFacade
+ui.schedule.ScheduleController --> facade.SessionFacade
+ui.schedule.ModifyScheduleController --> facade.ScheduleFacade
+ui.schedule.ModifyScheduleController --> facade.SessionFacade
+ui.schedule.CreateScheduleController --> facade.ScheduleFacade
+ui.schedule.CreateScheduleController --> facade.SessionFacade
+persistance.dao.schedule.ScheduleDAOPostgresTest --> services.ScheduleManager
+persistance.dao.schedule.ScheduleDAOPostgresTest --> domain.AbstractSchedule
+persistance.dao.schedule.ScheduleDAOPostgresTest --> persistance.factory.PostgresFactory
+
+
+persistance.dao.schedule.ScheduleDAO <|.. persistance.dao.schedule.ScheduleDAOPostgres
+@enduml
