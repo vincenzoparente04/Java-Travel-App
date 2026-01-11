@@ -26,4 +26,6 @@ public abstract class AbstractFactory {
 
     public abstract DiaryDAO getDiaryDAO();
     public abstract FollowDAO getFollowDAO();
+    public abstract ConversationDAO getConversationDAO();
+    public abstract MessageDAO getMessageDAO();
 }

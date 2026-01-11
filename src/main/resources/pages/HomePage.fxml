@@ -75,6 +75,7 @@
                         </Button>
 
                         <Button text="Diary" onAction="#showDiaryPage">
+                        <Button text="Messages" onAction="#openMessages">
                             <font><Font size="18.0" /></font>
                         </Button>
 
