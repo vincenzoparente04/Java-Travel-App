@@ -6,14 +6,12 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="288.0" prefWidth="404.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.LoginController">
+<AnchorPane prefHeight="288.0" prefWidth="404.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.login.LoginController">
     <children>
         <Button fx:id="login" layoutX="115.0" layoutY="228.0" mnemonicParsing="false" onAction="#handleSubmitButtonAction" text="Login" />
         <Button fx:id="register" layoutX="213.0" layoutY="228.0" mnemonicParsing="false" onAction="#handleRegisterButtonAction" text="Register" />
         <TextField fx:id="userNameField" layoutX="145.0" layoutY="114.0" promptText="UserName..." />
-        <RadioButton fx:id="isUser" layoutX="145.0" layoutY="69.0" mnemonicParsing="false" selected="true" text="User" />
-        <RadioButton fx:id="isProvider" layoutX="225.0" layoutY="69.0" mnemonicParsing="false" text="Provider" />
-        <Label layoutX="56.0" layoutY="69.0" text="Login Type" />
+
         <Label layoutX="56.0" layoutY="119.0" text="UserName" />
         <Label layoutX="55.0" layoutY="167.0" text="Password" />
         <Label layoutX="56.0" layoutY="21.0" text="Login">

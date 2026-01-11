@@ -1,6 +1,6 @@
 services:
   postgres-db:
-    image: postgres:latest
+    image: postgres:16
     container_name: postgres-db-syt
     environment :
       - POSTGRES_USER=postgres
