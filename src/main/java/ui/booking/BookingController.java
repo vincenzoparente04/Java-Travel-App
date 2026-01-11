@@ -1,4 +1,4 @@
-package ui;
+package ui.booking;
 
 import domain.Booking;
 import domain.Product;

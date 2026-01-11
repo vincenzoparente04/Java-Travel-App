@@ -1,4 +1,4 @@
-package ui.login;
+package ui.user;
 
 import facade.SessionFacade;
 import javafx.event.ActionEvent;
@@ -9,7 +9,6 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import domain.UserRole;
 import javafx.scene.control.RadioButton;
-import javafx.scene.control.ToggleGroup;
 
 
 public class RegisterController {

@@ -1,0 +1,140 @@
+@startuml
+class ui.booking.BookingController {
+- TableView<BookingRow> bookingsTable
+- TableColumn<BookingRow,Long> idCol
+- TableColumn<BookingRow,String> productCol
+- TableColumn<BookingRow,LocalDate> dateCol
+- Label statusLabel
+- SessionFacade session
++ void initialize()
+- void refresh()
+- void refreshTable()
+}
+
+
+class ui.booking.BookingController$BookingRow {
+- long id
+- String productName
+- LocalDate date
++ long getId()
++ String getProductName()
++ LocalDate getDate()
+}
+
+
+abstract class persistance.factory.AbstractFactory {
+- {static} AbstractFactory instance
++ {static} AbstractFactory getInstance()
++ {abstract}UserDAO getUserDAO()
++ {abstract}ScheduleDAO getScheduleDAO()
++ {abstract}ProductDAO getProductDAO()
++ {abstract}BookingDAO getBookingDAO()
++ {abstract}BookingDAO getBookingDAO()
++ {abstract}FollowDAO getFollowDAO()
++ {abstract}ConversationDAO getConversationDAO()
++ {abstract}MessageDAO getMessageDAO()
+}
+
+
+interface persistance.dao.booking.BookingDAO {
+~ void addBooking(String,long,LocalDate)
+~ List<Booking> getByUsername(String)
+~ void delete(long)
+}
+
+class persistance.dao.booking.BookingDAOPostgres {
+- Connection connection
++ void addBooking(String,long,LocalDate)
++ List<Booking> getByUsername(String)
++ void delete(long)
+}
+
+
+class persistance.factory.PostgresFactory {
+- {static} String URL
+- {static} String USER
+- {static} String PASSWORD
+- Connection createConnection()
++ UserDAO getUserDAO()
++ ProductDAO getProductDAO()
++ BookingDAO getBookingDAO()
++ ConversationDAO getConversationDAO()
++ MessageDAO getMessageDAO()
++ ScheduleDAO getScheduleDAO()
++ BookingDAO getBookingDAO()
++ FollowDAO getFollowDAO()
+}
+
+
+class facade.SessionFacade {
+- {static} SessionFacade instance
+- UserManager userManager
+- CartManager cartManager
+- BookingManager bookingManager
+- ProductManager productManager
+- AbstractUser currentUser
++ {static} SessionFacade getInstance()
++ boolean login(String,String)
++ boolean register(String,String,UserRole,String,String)
++ void logout()
++ boolean isLoggedIn()
++ AbstractUser getCurrentUser()
++ List<CartItem> getCart()
++ void addToCart(long,int,LocalDate)
++ void removeFromCart(long)
++ void clearCart()
++ boolean checkout()
++ List<Product> getAllProducts()
++ boolean addProduct(String,String,double)
++ List<domain.Booking> getMyBookings()
+}
+
+
+class services.BookingManager {
+- {static} BookingManager instance
+- BookingDAO bookingDAO
++ {static} BookingManager getInstance()
++ boolean checkout(String,List<CartItem>)
++ List<Booking> getByUsername(String)
++ boolean delete(long)
+}
+
+
+class domain.Booking {
+- long id
+- String userUsername
+- long productId
+- LocalDate date
++ long getId()
++ String getUserUsername()
++ long getProductId()
++ LocalDate getDate()
+}
+
+
+class domain.Product {
+- long id
+- String providerUsername
+- String name
+- String description
+- double price
++ long getId()
++ String getProviderUsername()
++ String getName()
++ String getDescription()
++ double getPrice()
+}
+
+ui.BookingPage <-- ui.booking.BookingController
+
+persistance.factory.PostgresFactory --> persistance.dao.booking.BookingDAOPostgres
+services.BookingManager --> persistance.dao.booking.BookingDAO
+services.BookingManager --> domain.Booking
+facade.SessionFacade --> services.BookingManager
+ui.booking.BookingController --> facade.SessionFacade
+
+
+ui.booking.BookingController +.. ui.booking.BookingController$BookingRow
+persistance.dao.booking.BookingDAO <|.. persistance.dao.booking.BookingDAOPostgres
+persistance.factory.AbstractFactory <|-- persistance.factory.PostgresFactory
+@enduml

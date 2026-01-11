@@ -1,7 +1,7 @@
 package persistance.factory;
 
-import persistance.dao.ConversationDAO;
-import persistance.dao.MessageDAO;
+import persistance.dao.conversation.ConversationDAO;
+import persistance.dao.message.MessageDAO;
 import persistance.dao.diary.DiaryDAO;
 import persistance.dao.user.UserDAO;
 import persistance.dao.booking.BookingDAO;

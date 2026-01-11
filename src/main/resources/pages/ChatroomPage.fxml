@@ -8,7 +8,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ui.ChatroomController"
+            fx:controller="ui.message.ChatroomController"
             prefHeight="400.0" prefWidth="600.0">
 
     <top>

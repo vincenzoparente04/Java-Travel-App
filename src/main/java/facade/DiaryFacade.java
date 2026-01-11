@@ -1,10 +1,7 @@
 package facade;
 
 import domain.AbstractDiary;
-import domain.AbstractSchedule;
-import domain.AbstractUser;
 import services.DiaryManager;
-import services.ScheduleManager;
 
 import java.util.List;
 

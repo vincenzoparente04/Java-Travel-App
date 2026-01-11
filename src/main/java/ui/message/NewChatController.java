@@ -1,4 +1,4 @@
-package ui;
+package ui.message;
 
 import domain.Conversation;
 import facade.ChatFacade;

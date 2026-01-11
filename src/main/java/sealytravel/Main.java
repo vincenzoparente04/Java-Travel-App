@@ -1,7 +1,7 @@
 package sealytravel;
 
 import javafx.application.Application;
-import ui.login.LoginFrame;
+import ui.user.LoginFrame;
 
 public class Main {
     public static void main(String[] args) {

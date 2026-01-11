@@ -1,9 +1,9 @@
 package persistance.factory;
 
-import persistance.dao.ConversationDAO;
-import persistance.dao.ConversationDAOPostgres;
-import persistance.dao.MessageDAO;
-import persistance.dao.MessageDAOPostgres;
+import persistance.dao.conversation.ConversationDAO;
+import persistance.dao.conversation.ConversationDAOPostgres;
+import persistance.dao.message.MessageDAO;
+import persistance.dao.message.MessageDAOPostgres;
 import persistance.dao.diary.DiaryDAO;
 import persistance.dao.diary.DiaryDAOPostgres;
 import persistance.dao.user.UserDAO;

@@ -5,7 +5,7 @@
 
 <VBox spacing="10" prefWidth="480.0" prefHeight="540.0"
       xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ui.StoreController">
+      fx:controller="ui.product.StoreController">
 
     <children>
         <Label text="Store" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>

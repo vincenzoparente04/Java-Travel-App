@@ -1,7 +1,7 @@
 package services;
 
 import domain.Conversation;
-import persistance.dao.ConversationDAO;
+import persistance.dao.conversation.ConversationDAO;
 import persistance.factory.PostgresFactory;
 
 import java.util.List;

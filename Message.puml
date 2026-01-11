@@ -1,0 +1,166 @@
+@startuml
+' Paramètres pour un rendu propre
+hide empty members
+skinparam shadowing false
+
+' --- DOMAIN ---
+package domain {
+    class AbstractUser {
+        - String username
+        - String password
+        - UserRole role
+        - String email
+        - String country
+        + boolean isCustomer()
+        + boolean isProvider()
+    }
+
+    class Conversation {
+        - int conversationId
+        - String otherUserName
+        - String lastMessage
+        - LocalDateTime createdAt
+    }
+
+    class Message {
+        - int messageId
+        - int conversationId
+        - String senderId
+        - String content
+    }
+}
+
+' --- FACADE ---
+package facade {
+    class ChatFacade {
+        - {static} ChatFacade instance
+        + {static} ChatFacade getInstance()
+        + List<Conversation> getConversationList(String)
+        + void sendMessage(int, String)
+        + Conversation startConversation(String)
+    }
+
+    class SessionFacade {
+        - {static} SessionFacade instance
+        - AbstractUser currentUser
+        + {static} SessionFacade getInstance()
+        + boolean login(String, String)
+        + AbstractUser getCurrentUser()
+    }
+}
+
+' --- SERVICES ---
+package services {
+    class ConversationManager {
+        + List<Conversation> getConversationList(String)
+        + Conversation startConversation(String, String)
+    }
+    class MessageManager {
+        + List<Message> getMessages(int)
+        + void sendMessage(Message)
+    }
+    class UserManager {
+        + AbstractUser login(String, String)
+    }
+}
+
+' --- PERSISTANCE (DAO & Factory) ---
+package persistance.factory {
+    abstract class AbstractFactory {
+        + {static} AbstractFactory getInstance()
+        + {abstract} UserDAO getUserDAO()
+        + {abstract} ConversationDAO getConversationDAO()
+        + {abstract} MessageDAO getMessageDAO()
+    }
+    class PostgresFactory extends AbstractFactory {
+        - Connection createConnection()
+    }
+}
+
+package persistance.dao {
+    interface ConversationDAO {
+        + List<Conversation> findByUsername(String)
+        + Conversation createConversation(String, String)
+    }
+    interface MessageDAO {
+        + List<Message> findByConversationId(int)
+        + void save(Message)
+    }
+
+    class ConversationDAOPostgres implements ConversationDAO
+    class MessageDAOPostgres implements MessageDAO
+}
+
+package persistance.factory {
+class PostgresFactory {
+- {static} String URL
+- {static} String USER
+- {static} String PASSWORD
+- Connection createConnection()
++ UserDAO getUserDAO()
++ ProductDAO getProductDAO()
++ BookingDAO getBookingDAO()
++ ConversationDAO getConversationDAO()
++ MessageDAO getMessageDAO()
++ ScheduleDAO getScheduleDAO()
++ DiaryDAO getDiaryDAO()
++ FollowDAO getFollowDAO()
+}
+
+class AbstractFactory {
+- {static} AbstractFactory instance
++ {static} AbstractFactory getInstance()
++ {abstract}UserDAO getUserDAO()
++ {abstract}ScheduleDAO getScheduleDAO()
++ {abstract}ProductDAO getProductDAO()
++ {abstract}BookingDAO getBookingDAO()
++ {abstract}DiaryDAO getDiaryDAO()
++ {abstract}FollowDAO getFollowDAO()
++ {abstract}ConversationDAO getConversationDAO()
++ {abstract}MessageDAO getMessageDAO()
+}
+}
+
+' --- UI ---
+package ui.conversation {
+    class ConversationListController {
+        - ListView<Conversation> conversationListView
+        - ChatFacade chatFacade
+        + void initialize()
+        - void openChatRoom(Conversation)
+    }
+}
+
+package ui.message {
+    class ChatroomController {
+        - Label titleLabel
+        - TextField messageField
+        + void initConversation(Conversation)
+        + void onSend(ActionEvent)
+    }
+}
+
+' --- RELATIONS (LES FLÈCHES) ---
+
+' UI vers Facades
+ConversationListController --> facade.ChatFacade
+ConversationListController --> facade.SessionFacade
+ChatroomController --> facade.ChatFacade
+
+' Facades vers Services
+facade.ChatFacade --> services.ConversationManager
+facade.ChatFacade --> services.MessageManager
+facade.SessionFacade --> services.UserManager
+
+' Services vers Factory et DAO
+services.ConversationManager --> persistance.factory.AbstractFactory
+services.ConversationManager --> persistance.dao.ConversationDAO
+services.MessageManager --> persistance.dao.MessageDAO
+
+' Factory vers Implémentations
+persistance.factory.PostgresFactory --> persistance.dao.ConversationDAOPostgres : creates
+persistance.factory.PostgresFactory --> persistance.dao.MessageDAOPostgres : creates
+services.ConversationManager --> domain.Conversation : handles
+services.MessageManager --> domain.Message : handles
+
+@enduml

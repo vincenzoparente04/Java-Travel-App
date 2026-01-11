@@ -1,0 +1,235 @@
+@startuml
+class ui.diary.DiaryPageController {
+- FlowPane diariesContainer
+~ DiaryFacade diaryFacade
+~ SessionFacade sessionFacade
+- void handleNewDiary()
++ void drawDiaries()
++ void initialize(URL,ResourceBundle)
+}
+
+
+class persistance.dao.diary.DiaryDAOPostgres {
+- Connection connection
++ List<AbstractDiary> getAllDiaries(String)
++ AbstractDiary getDiaryById(int,String)
++ void addDiary(AbstractDiary)
++ void updateDiary(AbstractDiary)
++ void deleteDiary(int,String)
+}
+
+
+class persistance.factory.PostgresFactory {
+- {static} String URL
+- {static} String USER
+- {static} String PASSWORD
+- Connection createConnection()
++ UserDAO getUserDAO()
++ ProductDAO getProductDAO()
++ BookingDAO getBookingDAO()
++ ConversationDAO getConversationDAO()
++ MessageDAO getMessageDAO()
++ ScheduleDAO getScheduleDAO()
++ DiaryDAO getDiaryDAO()
++ FollowDAO getFollowDAO()
+}
+
+
+class ui.diary.DiaryReadController {
+- Label diaryTitleLabel
+- Label diaryContentLabel
+- Label diaryDescLabel
+- Runnable onCloseCallback
++ void setDiary(AbstractDiary)
+- void handleClose()
+}
+
+
+class facade.SessionFacade {
+- {static} SessionFacade instance
+- UserManager userManager
+- CartManager cartManager
+- BookingManager bookingManager
+- ProductManager productManager
+- AbstractUser currentUser
++ {static} SessionFacade getInstance()
++ boolean login(String,String)
++ boolean register(String,String,UserRole,String,String)
++ void logout()
++ boolean isLoggedIn()
++ AbstractUser getCurrentUser()
++ List<CartItem> getCart()
++ void addToCart(long,int,LocalDate)
++ void removeFromCart(long)
++ void clearCart()
++ boolean checkout()
++ List<Product> getAllProducts()
++ boolean addProduct(String,String,double)
++ List<domain.Booking> getMyBookings()
+}
+
+
+class persistance.dao.diary.DiaryDAOPostgresTest {
+- DiaryManager diaryManager
+- AbstractDiary testDiary
+- PostgresFactory factory
++ void testInsertAndFindDiary()
++ void testAddDiary()
++ void testUpdateDiary()
+}
+
+
+class ui.diary.DiaryModifyController {
+- Label diaryTitleLabel
+- TextArea diaryContentArea
+- AbstractDiary currentDiary
+- DiaryFacade diaryFacade
+- SessionFacade sessionFacade
++ void setDiary(AbstractDiary)
+- void handleSave()
+- void handleCancel()
+- void closeWindow()
+}
+
+
+class ui.diary.CreateDiaryController {
+- TextField titleField
+- TextArea descField
+~ DiaryFacade diaryFacade
+~ SessionFacade sessionFacade
+- boolean isCreated
+- void handleSave()
+- void handleCancel()
++ boolean isCreated()
++ String getTitle()
++ String getDescription()
+- void close()
+}
+
+
+class domain.AbstractUser {
+- String username
+- String password
+- UserRole role
+- String email
+- String country
++ String getUsername()
++ String getPassword()
++ UserRole getRole()
++ String getEmail()
++ String getCountry()
++ boolean isCustomer()
++ boolean isProvider()
+}
+
+
+class services.DiaryManager {
+- {static} DiaryManager instance
+- DiaryDAO diaryDAO
++ {static} DiaryManager getInstance()
++ List<AbstractDiary> getAllDiaries(String)
++ AbstractDiary getDiaryById(int,String)
++ void addDiary(AbstractDiary)
++ void updateDiary(AbstractDiary)
++ void deleteDiary(int,String)
+}
+
+
+abstract class persistance.factory.AbstractFactory {
+- {static} AbstractFactory instance
++ {static} AbstractFactory getInstance()
++ {abstract}UserDAO getUserDAO()
++ {abstract}ScheduleDAO getScheduleDAO()
++ {abstract}ProductDAO getProductDAO()
++ {abstract}BookingDAO getBookingDAO()
++ {abstract}DiaryDAO getDiaryDAO()
++ {abstract}FollowDAO getFollowDAO()
++ {abstract}ConversationDAO getConversationDAO()
++ {abstract}MessageDAO getMessageDAO()
+}
+
+
+class domain.AbstractDiary {
+- int id
+- String diaryTitle
+- String diaryContent
+- LocalDate initialDate
+- LocalDate lastModifiedDate
+- String userID
++ void setDiaryContent(String)
++ int getId()
++ void setID(int)
++ String getDiaryTitle()
++ String getDiaryContent()
++ LocalDate getLastModifiedDate()
++ LocalDate getInitialDate()
++ String getUserID()
+}
+
+
+interface persistance.dao.diary.DiaryDAO {
+~ List<AbstractDiary> getAllDiaries(String)
+~ AbstractDiary getDiaryById(int,String)
+~ void addDiary(AbstractDiary)
+~ void updateDiary(AbstractDiary)
+~ void deleteDiary(int,String)
+}
+
+class ui.diary.DiaryCardController {
+- StackPane cardRoot
+- HBox actionOverlay
+- Label diaryTitleLabel
+- AbstractDiary diary
+- DiaryPageController parentController
+- DiaryFacade diaryFacade
+- SessionFacade sessionFacade
++ void initialize()
++ void setParentController(DiaryPageController)
++ void setData(AbstractDiary)
+- void openDiary()
+- void handleEdit()
+- void handleDelete()
+}
+
+
+class facade.DiaryFacade {
+- {static} DiaryFacade instance
+- DiaryManager diaryManager
++ {static} DiaryFacade getInstance()
++ List<AbstractDiary> getAllDiaries(String)
++ AbstractDiary getDiaryById(int,String)
++ void addDiary(AbstractDiary)
++ void updateDiary(AbstractDiary)
++ void deleteDiary(int,String)
+}
+
+
+
+
+ui.diary.CreateDiaryPage <-- ui.diary.CreateDiaryController
+ui.diary.DiaryPage <-- ui.diary.DiaryPageController
+ui.diary.DiaryModifyPage <-- ui.diary.DiaryModifyController
+ui.diary.DiaryRead <-- ui.diary.DiaryReadController
+
+persistance.factory.PostgresFactory --> persistance.dao.diary.DiaryDAOPostgres
+services.DiaryManager --> persistance.dao.diary.DiaryDAO
+services.DiaryManager --> domain.AbstractDiary
+facade.DiaryFacade --> services.DiaryManager
+ui.diary.DiaryPageController --> facade.DiaryFacade
+ui.diary.DiaryPageController --> facade.SessionFacade
+ui.diary.DiaryCardController --> ui.diary.DiaryPageController
+ui.diary.DiaryCardController --> facade.DiaryFacade
+ui.diary.DiaryCardController --> facade.SessionFacade
+ui.diary.DiaryModifyController --> facade.DiaryFacade
+ui.diary.DiaryModifyController --> facade.SessionFacade
+ui.diary.CreateDiaryController --> facade.DiaryFacade
+ui.diary.CreateDiaryController --> facade.SessionFacade
+persistance.dao.diary.DiaryDAOPostgresTest --> services.DiaryManager
+persistance.dao.diary.DiaryDAOPostgresTest --> domain.AbstractDiary
+persistance.dao.diary.DiaryDAOPostgresTest --> persistance.factory.PostgresFactory
+
+
+
+persistance.dao.diary.DiaryDAO <|.. persistance.dao.diary.DiaryDAOPostgres
+persistance.factory.AbstractFactory <|-- persistance.factory.PostgresFactory
+@enduml

@@ -1,4 +1,4 @@
-package ui.login;
+package ui.user;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
