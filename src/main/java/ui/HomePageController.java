@@ -125,6 +125,12 @@ public class HomePageController {
     private void showDiaryPage(ActionEvent event) {
         try {
             loadCenter("/pages/diary/DiaryPage.fxml");
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void openMessages(ActionEvent actionEvent) {
         try {
             loadCenter("/pages/ConversationListPage.fxml");
