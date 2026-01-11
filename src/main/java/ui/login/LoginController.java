@@ -1,4 +1,4 @@
-package ui;
+package ui.login;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -28,7 +28,7 @@ public class LoginController {
     protected void handleSubmitButtonAction(ActionEvent event) {
         String username = userNameField.getText();
         String password = passwordField.getText();
-        boolean provider = isProvider.isSelected();
+        //boolean provider = isProvider.isSelected();
 
         boolean ok = loginFacade.login(username, password);
 
@@ -57,7 +57,7 @@ public class LoginController {
         display.setVisible(true);
         display.setText("Pressed Register!");
 
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/pages/RegisterPage.fxml")));
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/pages/login/RegisterPage.fxml")));
         Stage stage = new Stage();
         stage.setTitle("Register");
         stage.setScene(new Scene(root));

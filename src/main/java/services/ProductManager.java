@@ -1,7 +1,7 @@
 package services;
 
 import domain.Product;
-import persistance.dao.ProductDAO;
+import persistance.dao.product.ProductDAO;
 import persistance.factory.AbstractFactory;
 
 import java.util.List;

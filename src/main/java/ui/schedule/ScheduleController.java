@@ -63,7 +63,6 @@ public class ScheduleController {
     private void drawCalendar() {
         List<AbstractSchedule> schedules = scheduleFacade.getAllSchedules(sessionFacade.getCurrentUser().getUsername());
         calendarGrid.getChildren().clear();
-
         String nomMois = datePivot.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
         monthTitle.setText(nomMois.substring(0, 1).toUpperCase() + nomMois.substring(1) + " " + datePivot.getYear());
 
@@ -92,9 +91,13 @@ public class ScheduleController {
             lblDay.setStyle("-fx-padding: 5; -fx-text-fill: #636e72;");
             cell.getChildren().add(lblDay);
 
-            // Chargement depuis la DB
+            LocalDate currentCellDate = LocalDate.of(datePivot.getYear(), datePivot.getMonth(), day);
             for (AbstractSchedule schedule : schedules) {
-                if (day >= schedule.getStartTime().getDayOfMonth() && day <= schedule.getEndTime().getDayOfMonth() && datePivot.getMonth() == schedule.getStartTime().getMonth() && datePivot.getYear() == schedule.getStartTime().getYear()) {
+                LocalDate start = schedule.getStartTime().atStartOfDay().toLocalDate();
+                LocalDate end = schedule.getEndTime().atStartOfDay().toLocalDate();
+                if ((currentCellDate.isAfter(start) || currentCellDate.isEqual(start)) &&
+                        (currentCellDate.isBefore(end) || currentCellDate.isEqual(end))) {
+
                     cell.getChildren().add(createEventButton(schedule));
                 }
             }

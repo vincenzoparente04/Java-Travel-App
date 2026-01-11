@@ -2,7 +2,11 @@
 CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(255) PRIMARY KEY,
     password VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'USER' -- 'USER' o 'PROVIDER'
+    role VARCHAR(20) NOT NULL DEFAULT 'CUSTOMER', -- CUSTOMER or PROVIDER
+
+
+    email VARCHAR(255),
+    country VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS products (
@@ -22,10 +26,10 @@ CREATE TABLE IF NOT EXISTS bookings (
 
 
 -- Insert data
-INSERT INTO users (username, password)
-VALUES ('test', '1234'),
-       ('Alice', '1234'),
-       ('Bob', '1234')
+INSERT INTO users (username, password, role, email, country)
+VALUES ('test', '1234',  'CUSTOMER', 'test@sealmail.se', 'Denmark'),
+       ('Alice', '1234', 'PROVIDER', 'alice@sealmail.es', 'Spain'),
+       ('Bob', '1234', 'CUSTOMER', 'bob@sealmail.it', 'Italy')
 ON CONFLICT DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS schedule (
@@ -37,6 +41,23 @@ CREATE TABLE IF NOT EXISTS schedule (
     userID VARCHAR(255) NOT NULL
 );
 
+-- followers management
+CREATE TABLE IF NOT EXISTS follows (
+    follower_username VARCHAR(255) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    followee_username VARCHAR(255) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (follower_username, followee_username)
+);
+
+
+CREATE TABLE IF NOT EXISTS diary (
+    id SERIAL PRIMARY KEY,
+    diaryTitle VARCHAR(255) NOT NULL,
+    diaryContent TEXT,
+    initialDate TIMESTAMP NOT NULL,
+    lastModifiedDate TIMESTAMP NOT NULL,
+    userID VARCHAR(255) NOT NULL
+);
 
 --Create conversations
 CREATE TABLE conversations (

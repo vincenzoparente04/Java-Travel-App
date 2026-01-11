@@ -28,12 +28,13 @@
 
         <Separator/>
 
-        <Label text="Add new product" style="-fx-font-weight: bold;"/>
+        <VBox fx:id="createProductPane" spacing="10">
+            <Label text="Add new product" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="newNameField" promptText="Name..."/>
+            <TextField fx:id="newDescField" promptText="Description..."/>
+            <TextField fx:id="newPriceField" promptText="Price (e.g. 19.99)"/>
+            <Button text="Create product" onAction="#createProduct"/>
+        </VBox>
 
-        <TextField fx:id="newNameField" promptText="Name..."/>
-        <TextField fx:id="newDescField" promptText="Description..."/>
-        <TextField fx:id="newPriceField" promptText="Price (e.g. 19.99)"/>
-
-        <Button text="Create product" onAction="#createProduct"/>
     </children>
 </VBox>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.diary.DiaryReadController"
+            style="-fx-background-color: #f4f4f4;">
+
+    <top>
+        <VBox spacing="5" style="-fx-padding: 20; -fx-background-color: white;">
+            <Button text="← Close"
+                    onAction="#handleClose"
+                    style="-fx-background-color: transparent; -fx-text-fill: #3498db;" />
+
+            <Label fx:id="diaryTitleLabel"
+                   text="Diary Title"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+            <Label fx:id="diaryDescLabel"
+                   text="Diary description goes here..."
+                   wrapText="true"
+                   style="-fx-text-fill: #7f8c8d;" />
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox fx:id="entriesContainer"
+                  spacing="15"
+                  style="-fx-padding: 25;">
+                <Label fx:id="diaryContentLabel" wrapText="true" text="Diary content goes here..." />
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
+

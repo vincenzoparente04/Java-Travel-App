@@ -2,7 +2,7 @@ package services;
 
 import domain.Booking;
 import domain.CartItem;
-import persistance.dao.BookingDAO;
+import persistance.dao.booking.BookingDAO;
 import persistance.factory.AbstractFactory;
 
 import java.time.LocalDate;

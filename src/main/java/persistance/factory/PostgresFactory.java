@@ -1,10 +1,17 @@
 package persistance.factory;
 
-
-import persistance.dao.*;
+import persistance.dao.diary.DiaryDAO;
+import persistance.dao.diary.DiaryDAOPostgres;
+import persistance.dao.user.UserDAO;
+import persistance.dao.user.UserDAOPostgres;
 import persistance.dao.schedule.ScheduleDAO;
 import persistance.dao.schedule.ScheduleDAOPostgres;
-
+import persistance.dao.booking.BookingDAO;
+import persistance.dao.booking.BookingDAOPostgres;
+import persistance.dao.product.ProductDAO;
+import persistance.dao.product.ProductDAOPostgres;
+import persistance.dao.follow.FollowDAO;
+import persistance.dao.follow.FollowDAOPostgres;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -12,9 +19,9 @@ import java.sql.SQLException;
 
 public class PostgresFactory extends AbstractFactory {
 
-    private static final String URL = "jdbc:postgresql://localhost:5441/sealytravel";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "postgres";
+    private static final String URL = "jdbc:postgresql://ep-wild-surf-agg2qxqp-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require";
+    private static final String USER = "neondb_owner";
+    private static final String PASSWORD = "npg_6fBY2VOrSWox";
 
     private Connection createConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
@@ -69,6 +76,24 @@ public class PostgresFactory extends AbstractFactory {
     public ScheduleDAO getScheduleDAO() {
         try {
             return new ScheduleDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create DB connection", e);
+        }
+    }
+
+    @Override
+    public DiaryDAO getDiaryDAO() {
+        try {
+            return new DiaryDAOPostgres(createConnection());
+        } catch (SQLException e) {
+            throw new RuntimeException("Cannot create DB connection", e);
+        }
+    }
+
+    @Override
+    public FollowDAO getFollowDAO() {
+        try {
+            return new FollowDAOPostgres(createConnection());
         } catch (SQLException e) {
             throw new RuntimeException("Cannot create DB connection", e);
         }

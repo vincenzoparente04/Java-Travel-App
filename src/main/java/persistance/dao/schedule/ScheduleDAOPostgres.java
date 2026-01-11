@@ -50,14 +50,36 @@ public class ScheduleDAOPostgres implements ScheduleDAO {
 
     @Override
     public AbstractSchedule getScheduleById(int id) {
-        return null;
+        AbstractSchedule schedule = null;
+
+        try {
+            PreparedStatement stmt = connection.prepareStatement(
+                    "SELECT * FROM schedule WHERE id = ?"
+            );
+            stmt.setInt(1, id);
+
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                schedule = new AbstractSchedule(
+                        rs.getInt("id"),
+                        rs.getString("scheduleTitle"),
+                        rs.getObject("startTime", LocalDate.class),
+                        rs.getObject("endTime", LocalDate.class),
+                        rs.getString("scheduleDescription"),
+                        rs.getString("userID")
+                );
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return schedule;
     }
 
     @Override
     public void addSchedule(AbstractSchedule schedule) {
         try {
             PreparedStatement stmt = connection.prepareStatement(
-                    "INSERT INTO schedule (scheduleTitle, startTime, endTime, scheduleDescription, userID) VALUES (?, ?, ?, ?, ?)"
+                    "INSERT INTO schedule (scheduleTitle, startTime, endTime, scheduleDescription, userID) VALUES (?, ?, ?, ?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS
             );
             stmt.setString(1, schedule.getScheduleName());
             stmt.setObject(2, schedule.getStartTime());

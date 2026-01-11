@@ -1,4 +1,4 @@
-package persistance.dao;
+package persistance.dao.product;
 
 import domain.Product;
 
