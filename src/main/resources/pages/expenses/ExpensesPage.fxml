@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="14" styleClass="page" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.expenses.ExpensesController">
+
+    <HBox alignment="CENTER_LEFT" spacing="14.0">
+        <Button onAction="#handlePreviousMonth">
+            <graphic><FontIcon iconLiteral="fas-chevron-left" iconSize="12"/></graphic>
+        </Button>
+        <Label fx:id="monthTitle" styleClass="page-title" text="Month Year"/>
+        <Button onAction="#handleNextMonth">
+            <graphic><FontIcon iconLiteral="fas-chevron-right" iconSize="12"/></graphic>
+        </Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="primary-button" text="+ Add expense" onAction="#handleAddExpense"/>
+    </HBox>
+
+    <VBox fx:id="budgetCard" styleClass="card" spacing="8">
+        <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label styleClass="section-title" text="Monthly budget"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button styleClass="ghost-button" text="Set budget" onAction="#handleSetBudget"/>
+        </HBox>
+        <ProgressBar fx:id="budgetBar" styleClass="budget-bar" maxWidth="Infinity" progress="0"/>
+        <Label fx:id="budgetLabel" styleClass="status-label" text="No budget set"/>
+    </VBox>
+
+    <HBox fx:id="categoryTotals" spacing="10"/>
+
+    <TableView fx:id="expensesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="dateCol" text="Date" prefWidth="110"/>
+            <TableColumn fx:id="titleCol" text="Title" prefWidth="260"/>
+            <TableColumn fx:id="categoryCol" text="Category" prefWidth="130"/>
+            <TableColumn fx:id="amountCol" text="Amount" prefWidth="110"/>
+        </columns>
+        <placeholder>
+            <Label styleClass="empty-state" text="No expenses this month — add your first one"/>
+        </placeholder>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Edit selected" onAction="#handleEditExpense"/>
+        <Button text="Delete selected" onAction="#handleDeleteExpense"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="totalLabel" styleClass="section-title"/>
+    </HBox>
+
+</VBox>

@@ -1,28 +1,37 @@
 package ui.diary;
 
 import domain.AbstractDiary;
-import facade.DiaryFacade;
-import facade.SessionFacade;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import javafx.scene.control.Label;
-import javafx.stage.Stage;
-
-import java.io.IOException;
+import sealytravel.Session;
+import services.DiaryService;
+import ui.Navigator;
+import ui.Navigator.View;
+import ui.util.Alerts;
 
 public class DiaryCardController {
+
     @FXML private StackPane cardRoot;
     @FXML private HBox actionOverlay;
-    @FXML private Label diaryTitleLabel, diaryDateLabel;
+    @FXML private Label diaryTitleLabel;
+    @FXML private Label diaryDateLabel;
+
+    private final Session session;
+    private final DiaryService diaryService;
+    private final Navigator navigator;
+
     private AbstractDiary diary;
     private DiaryPageController parentController;
-    private final DiaryFacade diaryFacade = DiaryFacade.getInstance();
-    private final SessionFacade sessionFacade = SessionFacade.getInstance();
 
+    public DiaryCardController(Session session, DiaryService diaryService, Navigator navigator) {
+        this.session = session;
+        this.diaryService = diaryService;
+        this.navigator = navigator;
+    }
+
+    @FXML
     public void initialize() {
         cardRoot.setOnMouseEntered(e -> actionOverlay.setVisible(true));
         cardRoot.setOnMouseExited(e -> actionOverlay.setVisible(false));
@@ -40,50 +49,23 @@ public class DiaryCardController {
 
     @FXML
     private void openDiary() {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/pages/diary/DiaryReadPage.fxml"));
-            Parent root = loader.load();
-
-            DiaryReadController controller = loader.getController();
-            controller.setDiary(diary);
-
-            Stage stage = new Stage();
-            stage.setWidth(600);
-            stage.setHeight(800);
-            stage.setTitle("Diary");
-            stage.setScene(new Scene(root));
-            stage.showAndWait();
-            parentController.drawDiaries();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        navigator.openModal(View.DIARY_READ, diary.getDiaryTitle(),
+                (DiaryReadController c) -> c.setDiary(diary));
     }
 
-
-    @FXML private void handleEdit() {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/pages/diary/DiaryModifyPage.fxml"));
-            Parent root = loader.load();
-
-            DiaryModifyController controller = loader.getController();
-            controller.setDiary(diary);
-
-            Stage stage = new Stage();
-            stage.setTitle("Diary");
-            stage.setScene(new Scene(root));
-            stage.showAndWait();
-            parentController.drawDiaries();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    @FXML
+    private void handleEdit() {
+        navigator.openModal(View.DIARY_MODIFY, "Edit Diary",
+                (DiaryModifyController c) -> c.setDiary(diary));
+        parentController.drawDiaries();
     }
 
-    @FXML private void handleDelete() {
-        diaryFacade.deleteDiary(diary.getId(), sessionFacade.getCurrentUser().getUsername());
+    @FXML
+    private void handleDelete() {
+        if (!Alerts.confirm("Delete diary", "Delete \"" + diary.getDiaryTitle() + "\"? This cannot be undone.")) {
+            return;
+        }
+        diaryService.deleteDiary(diary.getId(), session.getUsername());
         parentController.drawDiaries();
     }
 }

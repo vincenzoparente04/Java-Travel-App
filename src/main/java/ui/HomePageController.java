@@ -1,151 +1,125 @@
 package ui;
 
-import facade.SessionFacade;
+import domain.User;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.StackPane;
-
-import java.io.IOException;
-import javafx.scene.control.Button;
-import javafx.scene.control.MenuItem;
-import domain.AbstractUser;
+import sealytravel.Session;
+import services.CartService;
+import ui.Navigator.View;
 
 public class HomePageController {
 
     @FXML private StackPane contentPane;
-    @FXML private Button cartButton;
-    @FXML private Button bookingButton;
 
-    @FXML private MenuItem menuCart;
-    @FXML private MenuItem menuBookings;
-    @FXML private MenuItem menuCalendar;
-    @FXML private MenuItem diaries;
-    @FXML private MenuItem expenses;
-    @FXML private MenuItem social;
+    @FXML private ToggleButton navCalendar;
+    @FXML private ToggleButton navDiary;
+    @FXML private ToggleButton navExpenses;
+    @FXML private ToggleButton navStore;
+    @FXML private ToggleButton navCart;
+    @FXML private ToggleButton navBookings;
+    @FXML private ToggleButton navSocial;
+    @FXML private ToggleButton navMessages;
+    @FXML private ToggleButton navProfile;
+    @FXML private ToggleButton navSettings;
 
+    private final Session session;
+    private final CartService cartService;
+    private final Navigator navigator;
 
-    private final SessionFacade session = SessionFacade.getInstance();
-
-
+    public HomePageController(Session session, CartService cartService, Navigator navigator) {
+        this.session = session;
+        this.cartService = cartService;
+        this.navigator = navigator;
+    }
 
     @FXML
     public void initialize() {
+        navigator.setContentHost(contentPane);
 
-        AbstractUser user = session.getCurrentUser();
-
+        User user = session.getCurrentUser();
         if (user != null && user.isProvider()) {
-
-            // Sidebar buttons
-            //cartButton.setVisible(false);
-            //cartButton.setManaged(false);
-
-            //bookingButton.setVisible(false);
-            //bookingButton.setManaged(false);
-
-            // Menu items
-            menuCart.setVisible(false);
-            menuBookings.setVisible(false);
-            menuCalendar.setVisible(false);
-            diaries.setVisible(false);
-            expenses.setVisible(false);
-            social.setVisible(false);
+            // Providers only sell: hide the customer-facing sections.
+            hide(navCalendar, navDiary, navExpenses, navCart, navBookings, navSocial);
+            navStore.setSelected(true);
+            navigator.showInContent(View.STORE);
+        } else {
+            navCalendar.setSelected(true);
+            navigator.showInContent(View.SCHEDULE);
         }
+    }
 
-        try {
-            loadCenter("/pages/schedule/SchedulePage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
+    private void hide(ToggleButton... buttons) {
+        for (ToggleButton b : buttons) {
+            b.setVisible(false);
+            b.setManaged(false);
         }
     }
 
     @FXML
     private void openStore(ActionEvent event) {
-        try {
-            loadCenter("/pages/StorePage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        navStore.setSelected(true);
+        navigator.showInContent(View.STORE);
     }
 
     @FXML
     private void openCart(ActionEvent event) {
-        try {
-            loadCenter("/pages/CartPage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        navCart.setSelected(true);
+        navigator.showInContent(View.CART);
     }
 
     @FXML
     private void openBookings(ActionEvent event) {
-        try {
-            loadCenter("/pages/BookingPage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        navBookings.setSelected(true);
+        navigator.showInContent(View.BOOKINGS);
     }
 
     @FXML
     private void openProfile() {
-        try {
-            loadCenter("/pages/ProfilePage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        navProfile.setSelected(true);
+        navigator.showInContent(View.PROFILE);
     }
 
+    @FXML
+    private void openExpenses(ActionEvent event) {
+        navExpenses.setSelected(true);
+        navigator.showInContent(View.EXPENSES);
+    }
+
+    @FXML
+    private void openSettings(ActionEvent event) {
+        navSettings.setSelected(true);
+        navigator.showInContent(View.SETTINGS);
+    }
 
     @FXML
     private void logout(ActionEvent event) {
-        try {
-            session.logout();
-            Parent root = FXMLLoader.load(getClass().getResource("/pages/LoginPage.fxml"));
-            contentPane.getScene().setRoot(root);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        session.clear();
+        cartService.clearCart();
+        navigator.switchToLogin();
     }
 
-    private void loadCenter(String fxmlPath) throws IOException {
-        Parent page = FXMLLoader.load(getClass().getResource(fxmlPath));
-        contentPane.getChildren().setAll(page);
-    }
     @FXML
     private void showCalendarPage(ActionEvent event) {
-        try {
-            loadCenter("/pages/schedule/SchedulePage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        navCalendar.setSelected(true);
+        navigator.showInContent(View.SCHEDULE);
     }
 
     @FXML
     private void showDiaryPage(ActionEvent event) {
-        try {
-            loadCenter("/pages/diary/DiaryPage.fxml");
-        }
-        catch (IOException e) {
-            e.printStackTrace();
-        }
+        navDiary.setSelected(true);
+        navigator.showInContent(View.DIARY);
     }
 
     public void openMessages(ActionEvent actionEvent) {
-        try {
-            loadCenter("/pages/ConversationListPage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        navMessages.setSelected(true);
+        navigator.showInContent(View.CONVERSATIONS);
     }
 
     @FXML
-    private void openFollowers (ActionEvent event) {
-        try {
-            loadCenter("/pages/FollowersPage.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void openFollowers(ActionEvent event) {
+        navSocial.setSelected(true);
+        navigator.showInContent(View.SOCIAL);
     }
-
 }

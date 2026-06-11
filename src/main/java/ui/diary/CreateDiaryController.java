@@ -1,46 +1,52 @@
 package ui.diary;
 
 import domain.AbstractDiary;
-import facade.DiaryFacade;
-import facade.SessionFacade;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import sealytravel.Session;
+import services.DiaryService;
+import ui.util.Alerts;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public class CreateDiaryController {
+
     @FXML private TextField titleField;
     @FXML private TextArea descField;
 
-    DiaryFacade diaryFacade = DiaryFacade.getInstance();
-    SessionFacade sessionFacade = SessionFacade.getInstance();
+    private final Session session;
+    private final DiaryService diaryService;
 
     private boolean isCreated = false;
+
+    public CreateDiaryController(Session session, DiaryService diaryService) {
+        this.session = session;
+        this.diaryService = diaryService;
+    }
 
     @FXML
     private void handleSave() {
         if (titleField.getText().trim().isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Validation Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Please give your diary a title.");
-            alert.showAndWait();
+            Alerts.error("Please give your diary a title.");
             return;
         }
-        AbstractDiary diary = new AbstractDiary(getTitle(), getDescription(), LocalDate.now(), LocalDate.now(),sessionFacade.getCurrentUser().getUsername());
-        diaryFacade.addDiary(diary);
-        System.out.println(diary.getLastModifiedDate());
+        AbstractDiary diary = new AbstractDiary(titleField.getText(), descField.getText(),
+                LocalDate.now(), LocalDate.now(), session.getUsername());
+        diaryService.addDiary(diary);
         this.isCreated = true;
         close();
     }
 
-    @FXML private void handleCancel() { close(); }
+    @FXML
+    private void handleCancel() {
+        close();
+    }
 
-    public boolean isCreated() { return isCreated; }
-    public String getTitle() { return titleField.getText(); }
-    public String getDescription() { return descField.getText(); }
+    public boolean isCreated() {
+        return isCreated;
+    }
 
     private void close() {
         ((Stage) titleField.getScene().getWindow()).close();

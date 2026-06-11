@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.diary.DiaryPageController">
+<BorderPane styleClass="page" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.diary.DiaryPageController">
+
     <top>
-        <Label text="Your Diaries" style="-fx-font-size: 24px; -fx-padding: 20;" />
+        <HBox alignment="CENTER_LEFT">
+            <BorderPane.margin><javafx.geometry.Insets bottom="14.0"/></BorderPane.margin>
+            <Label styleClass="page-title" text="Your Diaries"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button styleClass="primary-button" text="+ New Diary" onAction="#handleNewDiary"/>
+        </HBox>
     </top>
+
     <center>
-        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
-            <FlowPane fx:id="diariesContainer" hgap="20.0" vgap="20.0" style="-fx-padding: 20;">
-            </FlowPane>
+        <ScrollPane fitToWidth="true">
+            <FlowPane fx:id="diariesContainer" hgap="20.0" vgap="20.0"/>
         </ScrollPane>
     </center>
-    <bottom>
-        <HBox alignment="CENTER_RIGHT" style="-fx-padding: 20;">
-            <Button text="+ New Diary" onAction="#handleNewDiary"
-                    style="-fx-background-radius: 20; -fx-padding: 10 20; -fx-background-color: #34495e; -fx-text-fill: white;" />
-        </HBox>
-    </bottom>
+
 </BorderPane>

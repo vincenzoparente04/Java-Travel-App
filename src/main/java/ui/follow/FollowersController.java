@@ -1,10 +1,16 @@
 package ui.follow;
 
-import facade.SocialFacade;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import sealytravel.Session;
+import services.SocialService;
+import ui.util.Async;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +40,13 @@ public class FollowersController {
     @FXML private ListView<String> followingList;
     @FXML private ListView<String> followersList;
 
-    private final SocialFacade facade = SocialFacade.getInstance();
+    private final Session session;
+    private final SocialService socialService;
+
+    public FollowersController(Session session, SocialService socialService) {
+        this.session = session;
+        this.socialService = socialService;
+    }
 
     @FXML
     public void initialize() {
@@ -52,21 +64,22 @@ public class FollowersController {
             return;
         }
 
-        List<String> usernames = facade.searchUsers(q);
-        if (usernames.isEmpty()) {
-            messageLabel.setText("No users found.");
-            resultsTable.setItems(FXCollections.observableArrayList());
-            return;
-        }
-
-        List<UserRow> rows = new ArrayList<>();
-        for (String u : usernames) {
-            boolean following = facade.isFollowing(u);
-            rows.add(new UserRow(u, following ? "Following" : "Not following"));
-        }
-
-        resultsTable.setItems(FXCollections.observableArrayList(rows));
-        messageLabel.setText("Found " + rows.size() + " user(s).");
+        String me = session.getUsername();
+        Async.run(() -> {
+            List<UserRow> rows = new ArrayList<>();
+            for (String u : socialService.searchUsers(q)) {
+                boolean following = socialService.isFollowing(me, u);
+                rows.add(new UserRow(u, following ? "Following" : "Not following"));
+            }
+            return rows;
+        }, rows -> {
+            if (rows.isEmpty()) {
+                messageLabel.setText("No users found.");
+            } else {
+                messageLabel.setText("Found " + rows.size() + " user(s).");
+            }
+            resultsTable.setItems(FXCollections.observableArrayList(rows));
+        });
     }
 
     @FXML
@@ -77,15 +90,16 @@ public class FollowersController {
             return;
         }
 
-        boolean ok = facade.followUser(row.getUsername());
-        if (ok) {
-            messageLabel.setText("You started following: " + row.getUsername());
-        } else {
-            messageLabel.setText("Follow failed (already following / invalid user / not logged in).");
-        }
-
-        search();       // refresh statuses
-        refreshLists(null);
+        String me = session.getUsername();
+        Async.run(() -> socialService.follow(me, row.getUsername()), ok -> {
+            if (ok) {
+                messageLabel.setText("You started following: " + row.getUsername());
+            } else {
+                messageLabel.setText("Follow failed (already following / invalid user).");
+            }
+            search();
+            refreshLists(null);
+        });
     }
 
     @FXML
@@ -96,23 +110,24 @@ public class FollowersController {
             return;
         }
 
-        boolean ok = facade.unfollowUser(row.getUsername());
-        if (ok) {
-            messageLabel.setText("You stopped following: " + row.getUsername());
-        } else {
-            messageLabel.setText("Unfollow failed (not following / not logged in).");
-        }
-
-        search();       // refresh statuses
-        refreshLists(null);
+        String me = session.getUsername();
+        Async.run(() -> socialService.unfollow(me, row.getUsername()), ok -> {
+            if (ok) {
+                messageLabel.setText("You stopped following: " + row.getUsername());
+            } else {
+                messageLabel.setText("Unfollow failed (not following).");
+            }
+            search();
+            refreshLists(null);
+        });
     }
 
     @FXML
     private void refreshLists(javafx.event.ActionEvent event) {
-        List<String> following = facade.getMyFollowing();
-        List<String> followers = facade.getMyFollowers();
-
-        followingList.setItems(FXCollections.observableArrayList(following));
-        followersList.setItems(FXCollections.observableArrayList(followers));
+        String me = session.getUsername();
+        Async.run(() -> List.of(socialService.getFollowingOf(me), socialService.getFollowersOf(me)), lists -> {
+            followingList.setItems(FXCollections.observableArrayList(lists.get(0)));
+            followersList.setItems(FXCollections.observableArrayList(lists.get(1)));
+        });
     }
 }

@@ -2,27 +2,15 @@ services:
   postgres-db:
     image: postgres:16
     container_name: postgres-db-syt
-    environment :
+    environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=sealytravel
     ports:
       - "5441:5432"
     volumes:
-      - jpa_vol:/var/lib/postgresql/data
+      - sealy_pgdata:/var/lib/postgresql/data
       - ./db:/docker-entrypoint-initdb.d
-    networks :
-      - jpa_net
 
-  jpa_app :
-    build : .
-    depends_on :
-      - postgres-db
-    networks :
-      - jpa_net
-
-volumes :
-  jpa_vol :
-
-networks :
-  jpa_net :
+volumes:
+  sealy_pgdata:

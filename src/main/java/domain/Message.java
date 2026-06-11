@@ -3,31 +3,24 @@ package domain;
 import java.time.LocalDateTime;
 
 public class Message {
-    private int messageId;
-    private int conversationId;
-    private String senderId;
-    private String content;
-    private LocalDateTime createdAt;
+    private final int messageId;
+    private final int conversationId;
+    private final String senderId;
+    private final String content;
+    private final LocalDateTime createdAt;
 
-    public Message(int messageId, int conversationId, String senderId, String content) {
+    /** Full row as loaded from the database. */
+    public Message(int messageId, int conversationId, String senderId, String content, LocalDateTime createdAt) {
         this.messageId = messageId;
         this.conversationId = conversationId;
         this.senderId = senderId;
         this.content = content;
-        this.createdAt = LocalDateTime.now();
+        this.createdAt = createdAt;
     }
 
+    /** New outgoing message; id and timestamp are assigned by the database. */
     public Message(int conversationId, String senderId, String content) {
-        this.conversationId = conversationId;
-        this.senderId = senderId;
-        this.content = content;
-        this.createdAt = LocalDateTime.now();
-    }
-
-    public Message(String senderId, String content) {
-        this.senderId = senderId;
-        this.content = content;
-        this.createdAt = LocalDateTime.now();
+        this(0, conversationId, senderId, content, null);
     }
 
     public int getMessageId() { return messageId; }

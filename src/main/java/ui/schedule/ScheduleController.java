@@ -1,33 +1,46 @@
 package ui.schedule;
 
 import domain.AbstractSchedule;
-import facade.ScheduleFacade;
-import facade.SessionFacade;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.stage.Stage;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import sealytravel.Session;
+import services.ScheduleService;
+import ui.Navigator;
+import ui.Navigator.View;
+import ui.util.Alerts;
+import ui.util.Async;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 public class ScheduleController {
 
     @FXML private GridPane calendarGrid;
     @FXML private Label monthTitle;
-    private final ScheduleFacade scheduleFacade = ScheduleFacade.getInstance();
-    private final SessionFacade sessionFacade = SessionFacade.getInstance();
+
+    private final Session session;
+    private final ScheduleService scheduleService;
+    private final Navigator navigator;
+
     private LocalDate datePivot;
 
+    public ScheduleController(Session session, ScheduleService scheduleService, Navigator navigator) {
+        this.session = session;
+        this.scheduleService = scheduleService;
+        this.navigator = navigator;
+    }
+
+    @FXML
     public void initialize() {
         datePivot = LocalDate.now();
         drawCalendar();
@@ -47,31 +60,28 @@ public class ScheduleController {
 
     @FXML
     private void handleNewEvent() {
-        System.out.println("Ouvrir formulaire d'ajout");
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/pages/schedule/CreateSchedulePage.fxml")));
-            Stage stage = new Stage();
-            stage.setTitle("New Event");
-            stage.setScene(new Scene(root));
-            stage.showAndWait();
-            drawCalendar();
-        } catch (RuntimeException | IOException ex) {
-            throw new RuntimeException(ex);
-        }
+        navigator.openModal(View.SCHEDULE_CREATE, "New Event", (CreateScheduleController c) -> {
+        });
+        drawCalendar();
     }
 
     private void drawCalendar() {
-        List<AbstractSchedule> schedules = scheduleFacade.getAllSchedules(sessionFacade.getCurrentUser().getUsername());
+        String username = session.getUsername();
+        Async.run(() -> scheduleService.getAllSchedules(username), this::renderCalendar);
+    }
+
+    private void renderCalendar(List<AbstractSchedule> schedules) {
         calendarGrid.getChildren().clear();
-        String nomMois = datePivot.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
-        monthTitle.setText(nomMois.substring(0, 1).toUpperCase() + nomMois.substring(1) + " " + datePivot.getYear());
+        String monthName = datePivot.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
+        monthTitle.setText(monthName.substring(0, 1).toUpperCase() + monthName.substring(1) + " " + datePivot.getYear());
 
         String[] days = {"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"};
         for (int i = 0; i < days.length; i++) {
             Label head = new Label(days[i]);
             head.setMinWidth(120);
+            head.setMaxWidth(Double.MAX_VALUE);
             head.setAlignment(Pos.CENTER);
-            head.setStyle("-fx-font-weight: bold; -fx-padding: 5; -fx-background-color: #f4f4f4;");
+            head.getStyleClass().add("calendar-head");
             calendarGrid.add(head, i, 0);
         }
 
@@ -85,19 +95,17 @@ public class ScheduleController {
 
             VBox cell = new VBox(5);
             cell.setPrefSize(120, 100);
-            cell.setStyle("-fx-border-color: #dfe6e9; -fx-background-color: white;");
+            cell.getStyleClass().add("calendar-cell");
 
             Label lblDay = new Label(String.valueOf(day));
-            lblDay.setStyle("-fx-padding: 5; -fx-text-fill: #636e72;");
+            lblDay.getStyleClass().add("calendar-day-label");
             cell.getChildren().add(lblDay);
 
             LocalDate currentCellDate = LocalDate.of(datePivot.getYear(), datePivot.getMonth(), day);
             for (AbstractSchedule schedule : schedules) {
-                LocalDate start = schedule.getStartTime().atStartOfDay().toLocalDate();
-                LocalDate end = schedule.getEndTime().atStartOfDay().toLocalDate();
-                if ((currentCellDate.isAfter(start) || currentCellDate.isEqual(start)) &&
-                        (currentCellDate.isBefore(end) || currentCellDate.isEqual(end))) {
-
+                LocalDate start = schedule.getStartTime();
+                LocalDate end = schedule.getEndTime();
+                if (!currentCellDate.isBefore(start) && !currentCellDate.isAfter(end)) {
                     cell.getChildren().add(createEventButton(schedule));
                 }
             }
@@ -111,55 +119,42 @@ public class ScheduleController {
         HBox eventContainer = new HBox();
         eventContainer.setSpacing(5);
         eventContainer.setAlignment(Pos.CENTER_LEFT);
-        eventContainer.setStyle("-fx-background-color: #3498db; -fx-background-radius: 3; -fx-padding: 2 5 2 5;");
+        eventContainer.getStyleClass().add("calendar-event");
 
         Label label = new Label(schedule.getScheduleName());
-        label.setStyle("-fx-text-fill: white; -fx-font-size: 11px;");
         label.setMaxWidth(80);
 
         Button modifyButton = new Button("✎");
-        modifyButton.setStyle("-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 0; -fx-font-size: 12px; -fx-cursor: hand;");
+        modifyButton.getStyleClass().add("calendar-event-action");
         modifyButton.setVisible(false);
         modifyButton.setOnAction(e -> {
-            System.out.println("Modifier " + schedule.getScheduleName());
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/schedule/ModifySchedulePage.fxml"));
-                Parent root = loader.load();
-
-                ModifyScheduleController controller = loader.getController();
-
-                controller.setEventData(schedule);
-
-                Stage stage = new Stage();
-                stage.setScene(new Scene(root));
-                stage.setTitle("Modifier l'événement");
-                stage.showAndWait();
-                drawCalendar();
-
-            } catch (IOException err) {
-                err.printStackTrace();
-            }
-
+            navigator.openModal(View.SCHEDULE_MODIFY, "Edit Event",
+                    (ModifyScheduleController c) -> c.setEventData(schedule));
+            drawCalendar();
         });
 
-
         Button btnDelete = new Button("×");
-        btnDelete.setStyle("-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 0; -fx-font-size: 14px; -fx-cursor: hand;");
-
+        btnDelete.getStyleClass().add("calendar-event-action");
         btnDelete.setVisible(false);
+
         eventContainer.setOnMouseEntered(e -> {
             btnDelete.setVisible(true);
-            modifyButton.setVisible(true);}
-        );
+            modifyButton.setVisible(true);
+        });
         eventContainer.setOnMouseExited(e -> {
             btnDelete.setVisible(false);
             modifyButton.setVisible(false);
         });
 
         btnDelete.setOnAction(e -> {
-            System.out.println("Supprimer " + schedule.getScheduleName() + " de la base de données");
-            scheduleFacade.deleteSchedule(schedule.getID());
-            drawCalendar(); // Rafraîchir
+            if (!Alerts.confirm("Delete event", "Delete \"" + schedule.getScheduleName() + "\"?")) {
+                return;
+            }
+            int id = schedule.getID();
+            Async.run(() -> {
+                scheduleService.deleteSchedule(id);
+                return null;
+            }, ignored -> drawCalendar());
         });
 
         eventContainer.getChildren().addAll(label, new Region(), modifyButton, btnDelete);

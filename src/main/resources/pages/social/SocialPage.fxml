@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1">
+    <Tab text="Feed">
+        <fx:include source="FeedPage.fxml"/>
+    </Tab>
+    <Tab text="Find people">
+        <fx:include source="../FollowersPage.fxml"/>
+    </Tab>
+</TabPane>

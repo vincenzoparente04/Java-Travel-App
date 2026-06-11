@@ -1,52 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="15.0" prefWidth="400.0" style="-fx-background-color: white;"
-      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<VBox spacing="14.0" prefWidth="420.0" styleClass="page"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ui.schedule.ModifyScheduleController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-    <children>
-        <Label fx:id="formTitle" text="Nouvel Événement" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
 
-        <Separator />
+    <Label fx:id="formTitle" styleClass="page-title" text="Modify Event"/>
 
-        <Label text="Titre de l'événement" style="-fx-font-weight: bold;" />
-        <TextField fx:id="titleField" promptText="Ex: Voyage à Paris" />
+    <VBox spacing="5.0">
+        <Label styleClass="section-title" text="Title"/>
+        <TextField fx:id="titleField" promptText="e.g. Trip to Paris"/>
+    </VBox>
 
-        <Label text="Description" style="-fx-font-weight: bold;" />
-        <TextArea fx:id="descriptionField" prefHeight="80.0" promptText="Détails du voyage..." wrapText="true" />
+    <VBox spacing="5.0">
+        <Label styleClass="section-title" text="Description"/>
+        <TextArea fx:id="descriptionField" prefHeight="80.0" promptText="Trip details…" wrapText="true"/>
+    </VBox>
 
-        <HBox spacing="20.0">
-            <children>
-                <VBox HBox.hgrow="ALWAYS" spacing="5.0">
-                    <children>
-                        <Label text="Date de début" style="-fx-font-weight: bold;" />
-                        <DatePicker fx:id="startDatePicker" maxWidth="Infinity" />
-                    </children>
-                </VBox>
-                <VBox HBox.hgrow="ALWAYS" spacing="5.0">
-                    <children>
-                        <Label text="Date de fin" style="-fx-font-weight: bold;" />
-                        <DatePicker fx:id="endDatePicker" maxWidth="Infinity" />
-                    </children>
-                </VBox>
-            </children>
-        </HBox>
+    <HBox spacing="20.0">
+        <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+            <Label styleClass="section-title" text="Start date"/>
+            <DatePicker fx:id="startDatePicker" maxWidth="Infinity"/>
+        </VBox>
+        <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+            <Label styleClass="section-title" text="End date"/>
+            <DatePicker fx:id="endDatePicker" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
 
-        <HBox alignment="CENTER_RIGHT" spacing="10.0">
-            <children>
-                <Button fx:id="cancelButton" onAction="#handleCancel" text="Annuler" style="-fx-background-color: #ecf0f1;" />
-                <Button fx:id="saveButton" onAction="#handleSave" text="Enregistrer"
-                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" />
-            </children>
-            <padding>
-                <Insets top="10.0" />
-            </padding>
-        </HBox>
-    </children>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <padding><Insets top="6.0"/></padding>
+        <Button onAction="#handleCancel" text="Cancel" cancelButton="true"/>
+        <Button styleClass="primary-button" onAction="#handleSave" text="Save" defaultButton="true"/>
+    </HBox>
+
 </VBox>

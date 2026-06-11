@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS diary (
 );
 
 --Create conversations
-CREATE TABLE conversations (
+CREATE TABLE IF NOT EXISTS conversations (
     conversationId INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user1Id VARCHAR(255) NOT NULL,
     user2Id VARCHAR(255) NOT NULL,
@@ -82,7 +82,7 @@ VALUES ('test', 'Bob', '2025-01-01 12:00:00'),
        ('test', 'Alice', '2025-01-01 12:00:00');
 
 --Create messages
-CREATE TABLE messages (
+CREATE TABLE IF NOT EXISTS messages (
     messageId INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     conversationId INT NOT NULL,
     senderId VARCHAR(255) NOT NULL,
@@ -102,3 +102,33 @@ INSERT INTO messages (conversationId, senderId, content, createdAt)
 VALUES (1, 'Bob', 'Hello! This is Bob.', '2025-01-01 12:00:00'),
        (1, 'test', 'Hi~ Nice to meet you.', '2025-01-01 12:10:00'),
        (1, 'Bob', 'How do you do?', '2025-01-01 12:30:00');
+
+-- Travel expenses (one row per expense, monthly budget per user)
+CREATE TABLE IF NOT EXISTS expenses (
+    id BIGSERIAL PRIMARY KEY,
+    username VARCHAR(255) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    title VARCHAR(200) NOT NULL,
+    category VARCHAR(30) NOT NULL, -- TRANSPORT, LODGING, FOOD, ACTIVITIES, SHOPPING, OTHER
+    amount NUMERIC(10,2) NOT NULL CHECK (amount >= 0),
+    expense_date DATE NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS budgets (
+    username VARCHAR(255) PRIMARY KEY REFERENCES users(username) ON DELETE CASCADE,
+    monthly_limit NUMERIC(10,2) NOT NULL CHECK (monthly_limit >= 0)
+);
+
+-- Social feed: text posts with likes, feed = own posts + posts of followed users
+CREATE TABLE IF NOT EXISTS posts (
+    id BIGSERIAL PRIMARY KEY,
+    author VARCHAR(255) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS post_likes (
+    post_id BIGINT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+    username VARCHAR(255) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    PRIMARY KEY (post_id, username)
+);

@@ -1,42 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="ui.diary.DiaryReadController"
-            style="-fx-background-color: #f4f4f4;">
+<BorderPane styleClass="page" prefWidth="560.0" prefHeight="600.0"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.diary.DiaryReadController">
 
     <top>
-        <VBox spacing="5" style="-fx-padding: 20; -fx-background-color: white;">
-            <Button text="← Close"
-                    onAction="#handleClose"
-                    style="-fx-background-color: transparent; -fx-text-fill: #3498db;" />
-
-            <Label fx:id="diaryTitleLabel"
-                   text="Diary Title"
-                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
-
-            <Label fx:id="diaryDescLabel"
-                   text="Diary description goes here..."
-                   wrapText="true"
-                   style="-fx-text-fill: #7f8c8d;" />
+        <VBox spacing="6">
+            <BorderPane.margin><Insets bottom="14.0"/></BorderPane.margin>
+            <Button styleClass="ghost-button" text="← Close" onAction="#handleClose" cancelButton="true"/>
+            <Label fx:id="diaryTitleLabel" styleClass="page-title" text="Diary Title"/>
+            <Label fx:id="diaryDescLabel" styleClass="muted" text="Created: …" wrapText="true"/>
         </VBox>
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
-            <VBox fx:id="entriesContainer"
-                  spacing="15"
-                  style="-fx-padding: 25;">
-                <Label fx:id="diaryContentLabel" wrapText="true" text="Diary content goes here..." />
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="card" spacing="15">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                <Label fx:id="diaryContentLabel" wrapText="true" text="Diary content goes here…"/>
             </VBox>
         </ScrollPane>
     </center>
 
 </BorderPane>
-

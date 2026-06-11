@@ -1,28 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-
-<?import javafx.scene.image.ImageView?>
 <?import javafx.geometry.Insets?>
-<StackPane fx:id="cardRoot" prefHeight="150.0" prefWidth="120.0"
-           style="-fx-background-color: #fdfdfd; -fx-border-color: #ccc; -fx-border-radius: 5;"
-           xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="ui.diary.DiaryCardController" onMouseClicked="#openDiary">
-    <children>
-        <VBox alignment="CENTER" spacing="10.0">
-            <padding><Insets top="10" bottom="10" left="5" right="5"/></padding>
-            <ImageView fx:id="iconBook" fitHeight="60.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
-            <Label fx:id="diaryTitleLabel" text="Mon Journal" style="-fx-font-weight: bold;" />
-            <Label fx:id="diaryDateLabel" text="Modifié le : 30/12" style="-fx-font-size: 10px; -fx-text-fill: gray;" />
-        </VBox>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-        <HBox fx:id="actionOverlay" alignment="TOP_RIGHT" spacing="5.0" visible="false" style="-fx-background-color: rgba(255,255,255,0.7);">
-            <Button onAction="#handleEdit" text="✎" style="-fx-background-color: transparent;" />
-            <Button onAction="#handleDelete" text="×" style="-fx-background-color: transparent; -fx-text-fill: red;" />
-        </HBox>
-    </children>
+<StackPane fx:id="cardRoot" styleClass="card" prefHeight="150.0" prefWidth="140.0"
+           xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.diary.DiaryCardController" onMouseClicked="#openDiary">
+
+    <VBox alignment="CENTER" spacing="10.0">
+        <padding><Insets top="12" bottom="12" left="8" right="8"/></padding>
+        <FontIcon iconLiteral="fas-book-open" iconSize="34" iconColor="#0e7490"/>
+        <Label fx:id="diaryTitleLabel" styleClass="card-title" text="Diary" wrapText="true" textAlignment="CENTER"/>
+        <Label fx:id="diaryDateLabel" styleClass="muted" text="…"/>
+    </VBox>
+
+    <HBox fx:id="actionOverlay" alignment="TOP_RIGHT" spacing="2.0" visible="false" pickOnBounds="false">
+        <padding><Insets top="6" right="6"/></padding>
+        <Button styleClass="ghost-button" onAction="#handleEdit">
+            <graphic><FontIcon iconLiteral="fas-pen" iconSize="12"/></graphic>
+        </Button>
+        <Button styleClass="danger-button" onAction="#handleDelete">
+            <graphic><FontIcon iconLiteral="fas-trash" iconSize="12"/></graphic>
+        </Button>
+    </HBox>
+
 </StackPane>

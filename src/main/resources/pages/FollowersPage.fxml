@@ -1,46 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="10" prefWidth="480.0" prefHeight="540.0"
-      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<VBox spacing="14" styleClass="page" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ui.follow.FollowersController">
 
-    <children>
-        <Label text="Social" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label styleClass="page-title" text="Social"/>
 
-        <HBox spacing="10">
-            <TextField fx:id="searchField" promptText="Search username..." />
-            <Button text="Search" onAction="#search"/>
-        </HBox>
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search username…" HBox.hgrow="ALWAYS" onAction="#search"/>
+        <Button styleClass="primary-button" text="Search" onAction="#search"/>
+    </HBox>
 
-        <Label fx:id="messageLabel" text=""/>
+    <Label fx:id="messageLabel" styleClass="status-label"/>
 
-        <TableView fx:id="resultsTable" prefHeight="260.0">
-            <columns>
-                <TableColumn fx:id="usernameCol" text="Username" prefWidth="240"/>
-                <TableColumn fx:id="statusCol" text="Status" prefWidth="180"/>
-            </columns>
-        </TableView>
+    <TableView fx:id="resultsTable" prefHeight="240.0">
+        <columns>
+            <TableColumn fx:id="usernameCol" text="Username" prefWidth="240"/>
+            <TableColumn fx:id="statusCol" text="Status" prefWidth="180"/>
+        </columns>
+        <placeholder>
+            <Label styleClass="empty-state" text="Search for travellers to follow"/>
+        </placeholder>
+    </TableView>
 
-        <HBox spacing="10">
-            <Button text="Follow" onAction="#followSelected"/>
-            <Button text="Unfollow" onAction="#unfollowSelected"/>
-            <Button text="Refresh lists" onAction="#refreshLists"/>
-        </HBox>
+    <HBox spacing="10">
+        <Button styleClass="primary-button" text="Follow" onAction="#followSelected"/>
+        <Button text="Unfollow" onAction="#unfollowSelected"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="ghost-button" text="Refresh lists" onAction="#refreshLists"/>
+    </HBox>
 
-        <TitledPane text="My Following" expanded="false">
-            <content>
-                <ListView fx:id="followingList" prefHeight="120"/>
-            </content>
-        </TitledPane>
+    <TitledPane text="My Following" expanded="false">
+        <ListView fx:id="followingList" prefHeight="120">
+            <placeholder>
+                <Label styleClass="empty-state" text="You are not following anyone yet"/>
+            </placeholder>
+        </ListView>
+    </TitledPane>
 
-        <TitledPane text="My Followers" expanded="false">
-            <content>
-                <ListView fx:id="followersList" prefHeight="120"/>
-            </content>
-        </TitledPane>
+    <TitledPane text="My Followers" expanded="false">
+        <ListView fx:id="followersList" prefHeight="120">
+            <placeholder>
+                <Label styleClass="empty-state" text="No followers yet"/>
+            </placeholder>
+        </ListView>
+    </TitledPane>
 
-    </children>
 </VBox>

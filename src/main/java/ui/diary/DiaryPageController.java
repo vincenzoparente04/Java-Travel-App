@@ -1,77 +1,61 @@
 package ui.diary;
 
 import domain.AbstractDiary;
-import facade.DiaryFacade;
-import facade.SessionFacade;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import persistance.dao.diary.DiaryDAO;
+import sealytravel.Session;
+import services.DiaryService;
+import ui.Navigator;
+import ui.Navigator.View;
+import ui.util.Async;
 
-import java.io.IOException;
-import java.net.URL;
 import java.util.List;
-import java.util.ResourceBundle;
 
-public class DiaryPageController implements Initializable {
+public class DiaryPageController {
+
+    @FXML private FlowPane diariesContainer;
+
+    private final Session session;
+    private final DiaryService diaryService;
+    private final Navigator navigator;
+
+    public DiaryPageController(Session session, DiaryService diaryService, Navigator navigator) {
+        this.session = session;
+        this.diaryService = diaryService;
+        this.navigator = navigator;
+    }
+
     @FXML
-    private FlowPane diariesContainer;
-    DiaryFacade diaryFacade = DiaryFacade.getInstance();
-    SessionFacade sessionFacade = SessionFacade.getInstance();
+    public void initialize() {
+        drawDiaries();
+    }
 
     @FXML
     private void handleNewDiary() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/diary/CreateDiaryPage.fxml"));
-            Parent root = loader.load();
-
-            Stage stage = new Stage();
-            stage.setTitle("New Diary");
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setScene(new Scene(root));
-
-            // On affiche et on attend la fermeture
-            stage.showAndWait();
-
-            CreateDiaryController controller = loader.getController();
-            if (controller.isCreated()) {
-                // Optionnel : enregistrement en DB si pas fait dans le DiaryFormController
-                // diaryDAO.save(new Diary(controller.getTitle(), controller.getDescription()));
-
-                drawDiaries(); // On recharge toutes les "cases" de journaux
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
+        CreateDiaryController controller = navigator.openModal(View.DIARY_CREATE, "New Diary", c -> {
+        });
+        if (controller.isCreated()) {
+            drawDiaries();
         }
     }
 
     public void drawDiaries() {
-        diariesContainer.getChildren().clear();
-        List<AbstractDiary> list = diaryFacade.getAllDiaries(sessionFacade.getCurrentUser().getUsername());
-
-        for (AbstractDiary d : list) {
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/diary/DiaryCard.fxml"));
-                Parent card = loader.load();
-
-                DiaryCardController controller = loader.getController();
-                controller.setParentController(this);
-                controller.setData(d);
-
-                diariesContainer.getChildren().add(card);
-            } catch (IOException e) { e.printStackTrace(); }
-        }
-
-
-    }
-
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        drawDiaries();
+        String username = session.getUsername();
+        Async.run(() -> diaryService.getAllDiaries(username), diaries -> {
+            diariesContainer.getChildren().clear();
+            if (diaries.isEmpty()) {
+                Label empty = new Label("No diaries yet — capture your first travel memory!");
+                empty.getStyleClass().add("empty-state");
+                diariesContainer.getChildren().add(empty);
+                return;
+            }
+            for (AbstractDiary d : diaries) {
+                Navigator.ViewHandle<DiaryCardController> handle = navigator.load(View.DIARY_CARD);
+                handle.controller().setParentController(this);
+                handle.controller().setData(d);
+                diariesContainer.getChildren().add(handle.root());
+            }
+        });
     }
 }

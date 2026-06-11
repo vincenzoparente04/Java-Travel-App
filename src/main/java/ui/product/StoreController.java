@@ -1,16 +1,22 @@
 package ui.product;
 
+import domain.User;
 import domain.Product;
-import facade.SessionFacade;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
+import sealytravel.Session;
+import services.CartService;
+import services.ProductService;
+import ui.util.Async;
 
 import java.time.LocalDate;
-import java.util.List;
-import javafx.scene.layout.VBox;
-import domain.AbstractUser;
 
 public class StoreController {
 
@@ -26,10 +32,17 @@ public class StoreController {
     @FXML private TextField newPriceField;
     @FXML private VBox createProductPane;
 
-
     @FXML private Label statusLabel;
 
-    private final SessionFacade session = SessionFacade.getInstance();
+    private final Session session;
+    private final ProductService productService;
+    private final CartService cartService;
+
+    public StoreController(Session session, ProductService productService, CartService cartService) {
+        this.session = session;
+        this.productService = productService;
+        this.cartService = cartService;
+    }
 
     @FXML
     public void initialize() {
@@ -37,22 +50,18 @@ public class StoreController {
         priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
         providerCol.setCellValueFactory(new PropertyValueFactory<>("providerUsername"));
 
-
-        AbstractUser user = session.getCurrentUser();
+        User user = session.getCurrentUser();
         if (user == null || !user.isProvider()) {
-            // Hide provider-only UI
             createProductPane.setVisible(false);
             createProductPane.setManaged(false);
         }
 
         refreshProducts();
-
-
     }
 
     private void refreshProducts() {
-        List<Product> products = session.getAllProducts();
-        productsTable.setItems(FXCollections.observableArrayList(products));
+        Async.run(productService::getAllProducts,
+                products -> productsTable.setItems(FXCollections.observableArrayList(products)));
     }
 
     @FXML
@@ -63,14 +72,13 @@ public class StoreController {
             return;
         }
 
-        // qui presumo tu abbia: session.addToCart(productId, qty)
         LocalDate date = datePicker.getValue();
-
-        if (date==null) {
+        if (date == null) {
             statusLabel.setText("Select a date first");
+            return;
         }
 
-        session.addToCart(p.getId(), 1, date);
+        cartService.addToCart(p.getId(), 1, date);
         statusLabel.setText("Added to cart: " + p.getName());
     }
 
@@ -93,17 +101,17 @@ public class StoreController {
             return;
         }
 
-        boolean ok = session.addProduct(name, desc, price);
-        if (!ok) {
-            statusLabel.setText("Create failed (missing fields?)");
-            return;
-        }
-
-        newNameField.clear();
-        newDescField.clear();
-        newPriceField.clear();
-
-        refreshProducts();
-        statusLabel.setText("Product created!");
+        String provider = session.getUsername();
+        Async.run(() -> productService.addProduct(provider, name, desc, price), ok -> {
+            if (!ok) {
+                statusLabel.setText("Create failed (missing fields?)");
+                return;
+            }
+            newNameField.clear();
+            newDescField.clear();
+            newPriceField.clear();
+            refreshProducts();
+            statusLabel.setText("Product created!");
+        });
     }
 }

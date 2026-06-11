@@ -2,15 +2,19 @@ package ui.booking;
 
 import domain.Booking;
 import domain.Product;
-import facade.SessionFacade;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import sealytravel.Session;
+import services.BookingService;
+import services.ProductService;
+import ui.util.Async;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +44,15 @@ public class BookingController {
 
     @FXML private Label statusLabel;
 
-    private final SessionFacade session = SessionFacade.getInstance();
+    private final Session session;
+    private final ProductService productService;
+    private final BookingService bookingService;
+
+    public BookingController(Session session, ProductService productService, BookingService bookingService) {
+        this.session = session;
+        this.productService = productService;
+        this.bookingService = bookingService;
+    }
 
     @FXML
     public void initialize() {
@@ -57,27 +69,25 @@ public class BookingController {
     }
 
     private void refreshTable() {
-        if (!session.isLoggedIn()) {
-            statusLabel.setText("Login first");
-            bookingsTable.setItems(FXCollections.observableArrayList());
-            return;
-        }
+        String username = session.getUsername();
+        statusLabel.setText("Loading…");
 
-        Map<Long, Product> productById = new HashMap<>();
-        for (Product p : session.getAllProducts()) {
-            productById.put(p.getId(), p);
-        }
+        Async.run(() -> {
+            Map<Long, Product> productById = new HashMap<>();
+            for (Product p : productService.getAllProducts()) {
+                productById.put(p.getId(), p);
+            }
 
-        List<Booking> bookings = session.getMyBookings();
-        var rows = new java.util.ArrayList<BookingRow>();
-
-        for (Booking b : bookings) {
-            Product p = productById.get(b.getProductId());
-            String productName = (p != null) ? p.getName() : ("Product #" + b.getProductId());
-            rows.add(new BookingRow(b.getId(), productName, b.getDate()));
-        }
-
-        bookingsTable.setItems(FXCollections.observableArrayList(rows));
-        statusLabel.setText("Loaded " + rows.size() + " bookings");
+            List<BookingRow> rows = new ArrayList<>();
+            for (Booking b : bookingService.getByUsername(username)) {
+                Product p = productById.get(b.getProductId());
+                String productName = (p != null) ? p.getName() : ("Product #" + b.getProductId());
+                rows.add(new BookingRow(b.getId(), productName, b.getDate()));
+            }
+            return rows;
+        }, rows -> {
+            bookingsTable.setItems(FXCollections.observableArrayList(rows));
+            statusLabel.setText("Loaded " + rows.size() + " bookings");
+        });
     }
 }

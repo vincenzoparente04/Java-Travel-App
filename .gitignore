@@ -4,6 +4,15 @@ target/
 !**/src/test/**/target/
 .kotlin
 
+### Maven Shade ###
+dependency-reduced-pom.xml
+
+### Local configuration (DB credentials) ###
+config.properties
+
+### Logs ###
+logs/
+
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
@@ -37,3 +46,5 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### IntelliJ project dir ###
+.idea/

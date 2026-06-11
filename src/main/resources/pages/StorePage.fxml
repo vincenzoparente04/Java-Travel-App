@@ -1,40 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="10" prefWidth="480.0" prefHeight="540.0"
-      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<VBox spacing="14" styleClass="page" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ui.product.StoreController">
 
-    <children>
-        <Label text="Store" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label styleClass="page-title" text="Store"/>
 
-        <TableView fx:id="productsTable" prefHeight="350.0">
-            <columns>
-                <TableColumn fx:id="nameCol" text="Name" prefWidth="200"/>
-                <TableColumn fx:id="priceCol" text="Price" prefWidth="100"/>
-                <TableColumn fx:id="providerCol" text="Provider" prefWidth="100"/>
-            </columns>
-        </TableView>
+    <TableView fx:id="productsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="nameCol" text="Name" prefWidth="260"/>
+            <TableColumn fx:id="priceCol" text="Price" prefWidth="100"/>
+            <TableColumn fx:id="providerCol" text="Provider" prefWidth="140"/>
+        </columns>
+        <placeholder>
+            <Label styleClass="empty-state" text="No travel packages yet — check back soon!"/>
+        </placeholder>
+    </TableView>
 
-        <HBox spacing="10">
-            <Button text="Add selected to cart" onAction="#addSelectedToCart"/>
-            <Label fx:id="statusLabel" text="" />
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Booking date"/>
+        <DatePicker fx:id="datePicker"/>
+        <Button styleClass="primary-button" text="Add to cart" onAction="#addSelectedToCart"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" styleClass="status-label"/>
+    </HBox>
 
-            <Label text="Booking date"/>
-            <DatePicker fx:id="datePicker"/>
+    <VBox fx:id="createProductPane" spacing="10" styleClass="card">
+        <padding><javafx.geometry.Insets top="16" bottom="16" left="16" right="16"/></padding>
+        <Label styleClass="section-title" text="Add a new product"/>
+        <TextField fx:id="newNameField" promptText="Name"/>
+        <TextField fx:id="newDescField" promptText="Description"/>
+        <TextField fx:id="newPriceField" promptText="Price (e.g. 19.99)"/>
+        <HBox alignment="CENTER_RIGHT">
+            <Button styleClass="primary-button" text="Create product" onAction="#createProduct"/>
         </HBox>
+    </VBox>
 
-        <Separator/>
-
-        <VBox fx:id="createProductPane" spacing="10">
-            <Label text="Add new product" style="-fx-font-weight: bold;"/>
-            <TextField fx:id="newNameField" promptText="Name..."/>
-            <TextField fx:id="newDescField" promptText="Description..."/>
-            <TextField fx:id="newPriceField" promptText="Price (e.g. 19.99)"/>
-            <Button text="Create product" onAction="#createProduct"/>
-        </VBox>
-
-    </children>
 </VBox>

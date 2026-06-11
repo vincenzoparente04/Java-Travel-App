@@ -2,65 +2,50 @@ package ui.user;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
-import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
-import facade.SessionFacade;
-
-import java.util.Objects;
+import sealytravel.Session;
+import services.UserService;
+import ui.Navigator;
+import ui.Navigator.View;
+import ui.util.Async;
 
 public class LoginController {
 
-    private final SessionFacade loginFacade = SessionFacade.getInstance();
     @FXML private TextField userNameField;
     @FXML private PasswordField passwordField;
-    @FXML private RadioButton isUser;
-    @FXML private RadioButton isProvider;
     @FXML private Label display;
+
+    private final UserService userService;
+    private final Session session;
+    private final Navigator navigator;
+
+    public LoginController(UserService userService, Session session, Navigator navigator) {
+        this.userService = userService;
+        this.session = session;
+        this.navigator = navigator;
+    }
 
     @FXML
     protected void handleSubmitButtonAction(ActionEvent event) {
         String username = userNameField.getText();
         String password = passwordField.getText();
-        //boolean provider = isProvider.isSelected();
 
-        boolean ok = loginFacade.login(username, password);
-
-        if (ok) {
-            try{
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/pages/HomePage.fxml"));
-                Parent root = loader.load();
-
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                stage.setScene(new Scene(root));
-                stage.setMaximized(true);
-                stage.centerOnScreen();
-                stage.show();
-
-            } catch (Exception e) {
-                e.printStackTrace();
+        Async.run(() -> userService.login(username, password), user -> {
+            if (user != null) {
+                session.setCurrentUser(user);
+                navigator.switchToHome();
+            } else {
+                display.setVisible(true);
+                display.setText("Login Failed");
             }
-        } else {
-            display.setVisible(true);
-            display.setText("Login Failed");
-        }
+        });
     }
 
-    @FXML protected void handleRegisterButtonAction(ActionEvent event) throws Exception{
-        display.setVisible(true);
-        display.setText("Pressed Register!");
-
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/pages/login/RegisterPage.fxml")));
-        Stage stage = new Stage();
-        stage.setTitle("Register");
-        stage.setScene(new Scene(root));
-        stage.show();
+    @FXML
+    protected void handleRegisterButtonAction(ActionEvent event) {
+        navigator.openModal(View.REGISTER, "Register", (RegisterController c) -> {
+        });
     }
 }

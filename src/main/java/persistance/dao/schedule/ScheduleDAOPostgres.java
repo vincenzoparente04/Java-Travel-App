@@ -1,112 +1,109 @@
 package persistance.dao.schedule;
 
 import domain.AbstractSchedule;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import persistance.DataAccessException;
 
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ScheduleDAOPostgres implements ScheduleDAO {
-    private final Connection connection;
 
-    public ScheduleDAOPostgres(Connection connection) {
-        this.connection = connection;
+    private static final Logger log = LoggerFactory.getLogger(ScheduleDAOPostgres.class);
+
+    private final DataSource dataSource;
+
+    public ScheduleDAOPostgres(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    private static AbstractSchedule mapRow(ResultSet rs) throws SQLException {
+        return new AbstractSchedule(
+                rs.getInt("id"),
+                rs.getString("scheduleTitle"),
+                rs.getObject("startTime", LocalDate.class),
+                rs.getObject("endTime", LocalDate.class),
+                rs.getString("scheduleDescription"),
+                rs.getString("userID")
+        );
     }
 
     @Override
     public List<AbstractSchedule> getAllSchedules(String userID) {
-
         List<AbstractSchedule> schedules = new ArrayList<>();
+        String sql = "SELECT * FROM schedule WHERE userID = ?";
 
-        try {
-            PreparedStatement stmt = connection.prepareStatement(
-                    "SELECT * FROM schedule Where userID = ?"
-            );
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, userID);
 
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                schedules.add(new AbstractSchedule(
-                        rs.getInt("id"),
-                        rs.getString("scheduleTitle"),
-                        rs.getObject("startTime", LocalDate.class),
-                        rs.getObject("endTime", LocalDate.class),
-                        rs.getString("scheduleDescription"),
-                        rs.getString("userID")
-                ));
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    schedules.add(mapRow(rs));
+                }
             }
-
         } catch (SQLException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            log.error("Failed to load schedules for {}", userID, e);
+            throw new DataAccessException("Failed to load schedules for " + userID, e);
         }
         return schedules;
     }
 
     @Override
     public AbstractSchedule getScheduleById(int id) {
-        AbstractSchedule schedule = null;
+        String sql = "SELECT * FROM schedule WHERE id = ?";
 
-        try {
-            PreparedStatement stmt = connection.prepareStatement(
-                    "SELECT * FROM schedule WHERE id = ?"
-            );
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
 
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                schedule = new AbstractSchedule(
-                        rs.getInt("id"),
-                        rs.getString("scheduleTitle"),
-                        rs.getObject("startTime", LocalDate.class),
-                        rs.getObject("endTime", LocalDate.class),
-                        rs.getString("scheduleDescription"),
-                        rs.getString("userID")
-                );
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? mapRow(rs) : null;
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("Failed to load schedule {}", id, e);
+            throw new DataAccessException("Failed to load schedule " + id, e);
         }
-        return schedule;
     }
 
     @Override
     public void addSchedule(AbstractSchedule schedule) {
-        try {
-            PreparedStatement stmt = connection.prepareStatement(
-                    "INSERT INTO schedule (scheduleTitle, startTime, endTime, scheduleDescription, userID) VALUES (?, ?, ?, ?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS
-            );
+        String sql = "INSERT INTO schedule (scheduleTitle, startTime, endTime, scheduleDescription, userID) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, schedule.getScheduleName());
             stmt.setObject(2, schedule.getStartTime());
             stmt.setObject(3, schedule.getEndTime());
             stmt.setString(4, schedule.getScheduleDescription());
             stmt.setString(5, schedule.getUserID());
 
-            int affectedRows = stmt.executeUpdate();
-
-            if (affectedRows > 0) {
-                try (ResultSet rs = stmt.getGeneratedKeys()) {
-                    if (rs.next()) {
-                        schedule.setID(rs.getInt(1));
-                    }
+            stmt.executeUpdate();
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    schedule.setID(rs.getInt(1));
                 }
             }
-        } catch (SQLException e) { e.printStackTrace(); }
-
-
+        } catch (SQLException e) {
+            log.error("Failed to insert schedule for {}", schedule.getUserID(), e);
+            throw new DataAccessException("Failed to insert schedule", e);
+        }
     }
 
     @Override
     public void updateSchedule(AbstractSchedule schedule) {
-        try {
-            PreparedStatement stmt = connection.prepareStatement(
-                    "UPDATE schedule SET scheduleTitle=?, scheduleDescription=?, startTime=?, endTime=? WHERE id=? and userID=?"
-            );
+        String sql = "UPDATE schedule SET scheduleTitle = ?, scheduleDescription = ?, startTime = ?, endTime = ? WHERE id = ? AND userID = ?";
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, schedule.getScheduleName());
             stmt.setString(2, schedule.getScheduleDescription());
             stmt.setObject(3, schedule.getStartTime());
@@ -115,20 +112,22 @@ public class ScheduleDAOPostgres implements ScheduleDAO {
             stmt.setString(6, schedule.getUserID());
             stmt.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("Failed to update schedule {}", schedule.getID(), e);
+            throw new DataAccessException("Failed to update schedule " + schedule.getID(), e);
         }
     }
 
     @Override
     public void deleteSchedule(int id) {
-        try {
-            PreparedStatement stmt = connection.prepareStatement(
-                    "DELETE FROM schedule WHERE id=?"
-            );
+        String sql = "DELETE FROM schedule WHERE id = ?";
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("Failed to delete schedule {}", id, e);
+            throw new DataAccessException("Failed to delete schedule " + id, e);
         }
     }
 }
